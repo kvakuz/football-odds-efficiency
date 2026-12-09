@@ -1,0 +1,338 @@
+---
+title: "Are Football Betting Markets Efficient?"
+subtitle: "Favourite-longshot bias, sharp vs soft bookmakers, strategy backtests and an empty-stadium natural experiment"
+author: "Kacper Kwak"
+date: last-modified
+jupyter: python3
+---
+
+```{python}
+#| label: setup
+#| code-summary: "Setup: load data and helpers"
+import numpy as np
+import pandas as pd
+from IPython.display import Markdown
+
+from odds_efficiency import plots
+from odds_efficiency.calibration import (
+    calibration_regression, calibration_table, forecast_scores, to_long,
+)
+from odds_efficiency.compare import (
+    encompassing_regression, margin_by_season, paired_log_loss_test,
+)
+from odds_efficiency.covid import add_covid_columns, adjustment_speed, home_advantage_table
+from odds_efficiency.data import load_matches
+from odds_efficiency.strategies import (
+    ODDS_RANGE_GRID, VALUE_GRID, back_favourites, build_bets, evaluate,
+    in_sample_best, odds_range, value_bets, walk_forward,
+)
+
+matches = load_matches()
+top5 = matches[matches["league"] != "Ekstraklasa"]
+
+def pct(x, d=1, sign=False):
+    return f"{100 * x:+.{d}f}%" if sign else f"{100 * x:.{d}f}%"
+
+def pp(x, d=1):
+    return f"{100 * x:+.{d}f} pp"
+```
+
+```{python}
+#| include: false
+# Numbers used in the text below are computed here, so prose and results never drift apart.
+fits = {m: calibration_regression(to_long(matches, "pin_close", m))
+        for m in ("proportional", "shin", "power")}
+tab_prop = calibration_table(to_long(matches, "pin_close", "proportional"))
+tab_shin = calibration_table(to_long(matches, "pin_close", "shin"))
+
+t_open = paired_log_loss_test(top5, "pin", "b365")
+t_close = paired_log_loss_test(top5, "pin_close", "b365_close")
+t_time = paired_log_loss_test(top5, "pin_close", "pin")
+enc = encompassing_regression(top5, "pin", "b365")
+margins = margin_by_season(top5, ["pin", "b365"])
+
+bets_max = build_bets(top5, "max")
+bets_b365 = build_bets(top5, "b365")
+wf_value = walk_forward(bets_max, value_bets, VALUE_GRID)
+res_value = evaluate(wf_value)
+
+covid = add_covid_columns(matches)
+ha = home_advantage_table(covid)
+speed = adjustment_speed(covid)
+```
+
+::: {.callout-note appearance="simple"}
+## Key findings
+
+1. **The favourite-longshot bias is mostly a margin artefact.** With naive (proportional) margin removal, Pinnacle's closing odds look biased (β = `{python} f"{fits['proportional'].beta:.3f}"`, p < 0.001). Once the margin is removed with Shin's or the power method, the bias is no longer significant (p = `{python} f"{fits['shin'].wald_pvalue:.2f}"` and `{python} f"{fits['power'].wald_pvalue:.2f}"`). For bettors the bias is still real: backing heavy favourites loses `{python} pct(-tab_prop['roi'].iloc[0])` per bet, while backing 16+ longshots loses `{python} pct(-tab_prop['roi'].iloc[-1], 0)`.
+2. **The soft bookmaker isn't a worse forecaster, just a more expensive one.** Given Pinnacle's probabilities, Bet365's add no information (encompassing coefficient p = `{python} f"{enc.loc['b365', 'p_value']:.2f}"`). The difference is price: a median margin of about `{python} pct(margins['b365'].median())` vs `{python} pct(margins['pin'].median())`.
+3. **No simple strategy reliably beats the market.** At a single bookmaker nothing beats the margin. An "in-sample significant" odds-range rule fails walk-forward validation. Value bets at the best market price beat Pinnacle's closing line every season (mean CLV `{python} pct(res_value.mean_clv, sign=True)`), yet realised out-of-sample profit was `{python} pct(res_value.roi, sign=True)`: too noisy to confirm, and not attainable in practice.
+4. **Empty stadiums cut home advantage, and the odds mostly kept up.** Without fans, the home win rate fell from `{python} pct(ha.loc['normal', 'home_win'])` to `{python} pct(ha.loc['empty', 'home_win'])`. Bookmakers priced most of that drop in immediately, though home teams still won `{python} f"{-100 * ha.loc['empty', 'excess']:.1f}"` percentage points less often than implied (borderline significant).
+:::
+
+# Data
+
+Match results and pre-match 1X2 odds come from [football-data.co.uk](https://www.football-data.co.uk/). The sample covers the top-5 European leagues and Poland's Ekstraklasa over 14 complete seasons, **2012/13–2025/26**. It starts in 2012/13 because that is the first season with Pinnacle closing odds.
+
+```{python}
+#| label: tbl-data
+#| tbl-cap: "Matches and odds coverage by league."
+coverage = matches.groupby("league").agg(
+    matches=("result", "size"),
+    seasons=("season", "nunique"),
+    **{
+        "Pinnacle (pre-match)": ("pin_h", lambda s: s.notna().mean()),
+        "Pinnacle (closing)": ("pin_close_h", lambda s: s.notna().mean()),
+        "Bet365 (pre-match)": ("b365_h", lambda s: s.notna().mean()),
+        "Best market price": ("max_h", lambda s: s.notna().mean()),
+    },
+)
+coverage.style.format({"matches": "{:,}", **{c: "{:.0%}" for c in coverage.columns[2:]}})
+```
+
+The download script reconciles two CSV formats and a 2019/20 column rename. A bookmaker's line is invalidated if any price is ≤ 1. Ekstraklasa files only contain closing odds, so it is used in the calibration (Q1) and COVID (Q4) analyses but not in Q2–Q3.
+
+The bookmakers play different roles in the analysis:
+
+- **Pinnacle** is the *sharp* benchmark: a low-margin bookmaker known for accepting large bets from professionals.
+- **Bet365** is a typical *soft* retail bookmaker.
+- **Best market price** (`max`) is the highest price available across the bookmakers that football-data.co.uk tracks.
+
+# From odds to probabilities
+
+Decimal odds $o_i$ imply raw probabilities $\pi_i = 1/o_i$. These sum to more than one, and the excess (the *overround*) is the bookmaker's margin. *How* that margin is removed matters:
+
+| Method | Fair probability | Assumption |
+|---|---|---|
+| Proportional | $p_i = \pi_i / \sum_j \pi_j$ | margin spread in proportion to probability |
+| Power | $p_i = \pi_i^{k}$, with $k$ such that $\sum p_i = 1$ | relatively more margin on longshots |
+| Shin (1993) | $p_i = \dfrac{\sqrt{z^2 + 4(1-z)\,\pi_i^2/\Pi} - z}{2(1-z)}$, with $z$ such that $\sum p_i = 1$ | the margin protects against a share $z$ of insider money |
+
+Both Shin and power load relatively more of the margin onto longshots. If the bookmaker really prices that way, the proportional method will *overstate* longshot probabilities and create an apparent bias where there is none.
+
+# Q1: Is there a favourite-longshot bias?
+
+Each match contributes three (match, outcome) observations, exactly one of which wins. Calibration is tested with a logistic regression of the outcome on the log-odds of the fair probability:
+
+$$\operatorname{logit} P(\text{win}) = \alpha + \beta \cdot \operatorname{logit}(p)$$
+
+A calibrated market has $\alpha = 0,\ \beta = 1$. A value of $\beta > 1$ means true probabilities are *more extreme* than the odds say: favourites win more and longshots less than implied. That is the favourite-longshot bias. Standard errors are clustered by match because the three outcomes of a match are not independent.
+
+```{python}
+#| label: tbl-calibration
+#| tbl-cap: "Calibration regression, Pinnacle closing odds, all six leagues."
+pd.DataFrame({
+    method: {
+        "α": f"{f.alpha:+.3f}",
+        "β": f"{f.beta:.3f}",
+        "β 95% CI": f"[{f.beta_ci[0]:.3f}, {f.beta_ci[1]:.3f}]",
+        "Wald p (α=0, β=1)": f"{f.wald_pvalue:.4f}",
+        "Observations": f"{f.n_obs:,}",
+    }
+    for method, f in {m.title(): f for m, f in fits.items()}.items()
+}).T
+```
+
+```{python}
+#| label: fig-excess
+#| fig-cap: "Actual minus implied win rate by odds bucket. The proportional method shows a favourite-longshot pattern; Shin removes most of it."
+plots.excess_win_rate({"Proportional": tab_prop, "Shin": tab_shin});
+```
+
+For a bettor, what matters is the return at the quoted odds, and that does not depend on how we remove the margin:
+
+```{python}
+#| label: fig-roi
+#| fig-cap: "Average return of a 1-unit bet at Pinnacle closing odds, by odds bucket."
+plots.roi_by_odds(tab_prop);
+```
+
+Results differ by league. Serie A keeps a significant bias even after Shin, while the Bundesliga and Ekstraklasa lean the other way:
+
+```{python}
+#| label: tbl-calibration-league
+#| tbl-cap: "β by league (Pinnacle closing odds). Bold: H₀ α=0, β=1 rejected at 5%."
+rows = {}
+for league, g in matches.groupby("league"):
+    row = {}
+    for method in ("proportional", "shin"):
+        f = calibration_regression(to_long(g, "pin_close", method))
+        cell = f"{f.beta:.3f} [{f.beta_ci[0]:.2f}, {f.beta_ci[1]:.2f}]"
+        row[method.title()] = f"**{cell}**" if f.wald_pvalue < 0.05 else cell
+    rows[league] = row
+Markdown(pd.DataFrame(rows).T.to_markdown())
+```
+
+::: {.callout-tip}
+## Takeaway
+Pinnacle's closing prices are close to calibrated once the margin is modelled correctly. The longshot penalty bettors pay is mostly *margin*, loaded onto longshots, rather than mispricing. A study that uses only proportional normalisation would wrongly conclude that the market is biased.
+:::
+
+# Q2: Sharp vs soft bookmaker
+
+All comparisons use a **common sample**, meaning matches where both bookmakers offer a complete line. Otherwise score differences could come from different matches rather than different forecasters.
+
+```{python}
+#| label: fig-margins
+#| fig-cap: "Median margin per season, top-5 leagues."
+plots.margin_over_time(margins, {"b365": "Bet365", "pin": "Pinnacle"});
+```
+
+Forecast accuracy is compared with a Diebold–Mariano-style paired test on per-match log loss:
+
+```{python}
+#| label: tbl-logloss
+#| tbl-cap: "Paired log-loss tests (Shin probabilities, top-5 leagues). Negative difference = first bookmaker better."
+pd.DataFrame({
+    label: {
+        "Matches": f"{t.n:,}",
+        "Log loss A": f"{t.loss_a:.4f}",
+        "Log loss B": f"{t.loss_b:.4f}",
+        "Difference (A − B)": f"{t.mean_diff:+.5f}",
+        "p-value": f"{t.p_value:.4f}",
+    }
+    for label, t in {
+        "Pinnacle vs Bet365 (pre-match)": t_open,
+        "Pinnacle vs Bet365 (closing, 2019/20+)": t_close,
+        "Pinnacle closing vs pre-match": t_time,
+    }.items()
+}).T
+```
+
+A forecast-encompassing regression asks whether Bet365 contains *any* information that Pinnacle lacks:
+
+$$\operatorname{logit} P(\text{win}) = c + a \cdot \operatorname{logit}(p_\text{Pinnacle}) + b \cdot \operatorname{logit}(p_\text{Bet365})$$
+
+```{python}
+#| label: tbl-encompassing
+#| tbl-cap: "Forecast-encompassing regression (pre-match odds, match-clustered SEs)."
+enc.rename(index={"const": "constant", "pin": "Pinnacle", "b365": "Bet365"}).round(4)
+```
+
+::: {.callout-tip}
+## Takeaway
+Pinnacle is statistically better than Bet365, but only by a tiny margin. Bet365 adds nothing once Pinnacle is known, and the two are similarly calibrated. **Timing matters more than the bookmaker**: Pinnacle's closing line improves on its own earlier price by about `{python} f"{t_time.mean_diff / t_open.mean_diff:.0f}"`× the Pinnacle–Bet365 gap. The practical difference between sharp and soft is the price, about `{python} f"{100 * (margins['b365'] - margins['pin']).median():.1f}"` percentage points of margin.
+:::
+
+# Q3: Can a simple strategy beat the market?
+
+Every strategy places flat 1-unit bets. Each strategy parameter is chosen **walk-forward**: for every season from 2015/16, the parameter that performed best on *all earlier* seasons is used to bet the next season. Only those out-of-sample bets are reported. ROI confidence intervals come from a bootstrap that resamples whole match days.
+
+The strategies:
+
+- **Favourites:** bet on the sharp favourite in every match.
+- **Odds range:** bet on every outcome priced in a range $[l, h)$, chosen from 21 combinations. This exploits a favourite-longshot bias if one exists.
+- **Value bets:** bet when the available price beats Pinnacle's fair price, $p_\text{Pinnacle} \cdot o - 1 > \text{threshold}$.
+
+**Closing line value (CLV)** compares the price taken with Pinnacle's fair *closing* price. It estimates the edge with far less noise than realised profit.
+
+```{python}
+#| label: tbl-strategies
+#| tbl-cap: "Strategy results (top-5 leagues). IS = in-sample best of the grid, WF = walk-forward out-of-sample."
+def row(selected):
+    r = evaluate(selected)
+    return {
+        "Bets": f"{r.n_bets:,}",
+        "ROI": pct(r.roi, sign=True),
+        "ROI 95% CI": f"[{pct(r.roi_low, sign=True)}, {pct(r.roi_high, sign=True)}]",
+        "Mean CLV": pct(r.mean_clv, sign=True),
+    }
+
+p_b365, _ = in_sample_best(bets_b365, odds_range, ODDS_RANGE_GRID)
+p_max, _ = in_sample_best(bets_max, odds_range, ODDS_RANGE_GRID)
+pd.DataFrame({
+    "Favourites @ Bet365": row(bets_b365[back_favourites(bets_b365)]),
+    f"Odds range @ Bet365, IS best {p_b365}": row(bets_b365[odds_range(bets_b365, p_b365)]),
+    f"Odds range @ best price, IS best {p_max}": row(bets_max[odds_range(bets_max, p_max)]),
+    "Odds range @ best price, WF": row(walk_forward(bets_max, odds_range, ODDS_RANGE_GRID)),
+    "Value bets @ Bet365, WF": row(walk_forward(bets_b365, value_bets, VALUE_GRID)),
+    "Value bets @ best price, WF": row(wf_value),
+}).T
+```
+
+```{python}
+#| label: fig-clv
+#| fig-cap: "Cumulative realised profit vs profit expected from closing line value, walk-forward value bets at the best market price."
+plots.profit_vs_clv(
+    wf_value,
+    f"Value bets at the best market price, walk-forward out-of-sample, {len(wf_value):,} bets.",
+);
+```
+
+```{python}
+#| label: tbl-clv-season
+#| tbl-cap: "Walk-forward value bets at the best price, by season."
+wf_value.groupby("season").agg(
+    bets=("profit", "size"),
+    threshold=("param", "first"),
+    ROI=("profit", "mean"),
+    CLV=("clv", "mean"),
+).style.format({"ROI": "{:+.1%}", "CLV": "{:+.1%}", "threshold": "{:.0%}"})
+```
+
+How many bets would it take to *prove* an edge? With a per-bet standard deviation of `{python} f"{wf_value['profit'].std():.2f}"`, detecting a 3% edge at two standard errors needs about `{python} f"{(2 * wf_value['profit'].std() / 0.03) ** 2:,.0f}"` bets. That is many times more than the out-of-sample record.
+
+::: {.callout-tip}
+## Takeaway
+- At a single soft bookmaker nothing beats the margin. Backing favourites at Bet365 loses about as much as its margin.
+- The best odds range *in-sample* looks significant, but it was chosen as the best of 21 configurations and fails walk-forward. This is overfitting in action.
+- Value betting against Pinnacle at the best market price **beats the closing line in every season**, but realised profit is far too noisy to confirm the edge. Over the full sample, realised ROI tracks CLV for edges of 1–10%. The walk-forward shortfall comes from longshot "edges" above 10% (likely stale or erroneous best prices) and from an edge that has shrunk over time. I did not tune the filters after seeing these results.
+:::
+
+# Q4: Natural experiment, empty stadiums
+
+football-data.co.uk has no attendance data. I compiled behind-closed-doors periods for each league from news and official sources into [`reference/crowd_periods.csv`](https://github.com/kvakuz/football-odds-efficiency/blob/main/reference/crowd_periods.csv), with a source and a confidence level per period. Matches are labelled:
+
+- **normal**: before 8 March 2020, or from 2022/23 onwards;
+- **empty**: inside a documented behind-closed-doors period;
+- **restricted**: everything else from March 2020 to the end of 2021/22 (partial crowds, capacity caps, local closures). These matches are **excluded**, so uncertain dates cannot contaminate the comparison.
+
+```{python}
+#| label: tbl-home-advantage
+#| tbl-cap: "Home advantage and market pricing with and without crowds (Pinnacle closing odds, Shin)."
+ha_view = pd.DataFrame({
+    "Matches": ha["n"].map("{:,}".format).to_numpy(),
+    "Home win": ha["home_win"].map("{:.1%}".format).to_numpy(),
+    "Implied home win": ha["implied_home"].map("{:.1%}".format).to_numpy(),
+    "Actual − implied (95% CI)": [
+        f"{pp(e)} [{pp(lo)}, {pp(hi)}]"
+        for e, lo, hi in zip(ha["excess"], ha["excess_low"], ha["excess_high"])
+    ],
+    "Home goal difference": ha["goal_diff"].map("{:+.2f}".format).to_numpy(),
+    "Away-bet ROI": ha["away_roi"].map("{:+.1%}".format).to_numpy(),
+}, index=ha.index.str.title().rename("Crowd"))
+ha_view
+```
+
+Did the market adjust immediately, or with a lag? Phases are counted in weeks from each league's first behind-closed-doors match. The split into weeks 0–3, 4–7 and 8+ was fixed before looking at the results.
+
+```{python}
+#| label: fig-covid
+#| fig-cap: "Actual vs market-implied home win rate by phase."
+plots.home_win_by_phase(speed);
+```
+
+::: {.callout-tip}
+## Takeaway
+Without fans, home goal difference fell by more than half and home teams won about `{python} f"{100 * (ha.loc['normal', 'home_win'] - ha.loc['empty', 'home_win']):.0f}"` percentage points less often. Bookmakers priced most of the drop in from the first weeks. A residual under-adjustment of `{python} pp(ha.loc['empty', 'excess'])` (95% CI `{python} pp(ha.loc['empty', 'excess_low'])` to `{python} pp(ha.loc['empty', 'excess_high'])`) made away bets profitable on average, but it is only borderline significant. A finer split of the first two weeks shows a larger, significant lag, but I chose that split *after* seeing the data, so it is exploratory only.
+:::
+
+# Limitations
+
+- **Odds snapshots.** football-data.co.uk records each bookmaker's price once, shortly before publication, plus a closing price. Intraday movements and bet limits are not observed.
+- **Best market price is not a real bookmaker.** It is the maximum across many bookmakers. About 1% of these lines look erroneous (overround < 0.97) and are dropped; remaining errors probably inflate apparent longshot edges. Soft bookmakers also limit or close winning accounts, so best-price strategies are not scalable.
+- **Statistical power.** Betting returns are very noisy. A positive CLV is strong evidence of an edge, but realised profit over a few thousand bets cannot confirm or refute it.
+- **Multiple testing.** Several margin methods, leagues, strategies and parameters were examined. Walk-forward validation and pre-specified splits limit, but do not remove, the risk of false discoveries.
+- **Crowd periods.** Some boundaries are approximate (lowest confidence: Ekstraklasa in autumn 2020; Premier League January–May 2021). The "restricted" bucket keeps these uncertain matches out of the comparison.
+
+# Reproducibility
+
+```bash
+uv sync
+uv run python -m odds_efficiency.data      # download & clean (≈ 1 min)
+uv run python -m odds_efficiency.figures   # README figures
+uv run pytest                              # tests
+uv run quarto render report                # this report
+```
+
+All analysis code is in [`src/odds_efficiency`](https://github.com/kvakuz/football-odds-efficiency/tree/main/src/odds_efficiency). This report only calls those functions.

@@ -1,0 +1,21 @@
+project:
+  type: default
+  output-dir: _site
+
+execute:
+  echo: true
+  warning: false
+  message: false
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    code-fold: true
+    code-summary: "Show code"
+    code-tools: true
+    number-sections: true
+    fig-dpi: 150
+    df-print: kable

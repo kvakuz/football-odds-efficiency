@@ -24,6 +24,7 @@ closing odds only). Seasons 2012/13–2025/26 (Pinnacle closing odds start in 20
 ```bash
 uv sync                                  # install dependencies
 uv run python -m odds_efficiency.data    # download raw CSVs + build data/processed/matches.parquet
+uv run python -m odds_efficiency.figures # regenerate README figures (report/figures/*.png)
 uv run pytest                            # tests
 uv run ruff check . && uv run ruff format .
 quarto render report                     # build the HTML report
@@ -32,3 +33,4 @@ quarto render report                     # build the HTML report
 ## Conventions
 - Code, comments, README and report in English.
 - Work on a feature branch and open a PR; don't push to main without asking.
+- No Claude attribution: no `Co-Authored-By` trailers in commits, no "Generated with Claude Code" in PRs.
