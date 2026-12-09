@@ -25,3 +25,6 @@ report/*_files/
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+
+# Local notes for Claude Code (not versioned)
+CLAUDE.md
