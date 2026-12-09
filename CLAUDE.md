@@ -17,6 +17,8 @@ closing odds only). Seasons 2012/13–2025/26 (Pinnacle closing odds start in 20
 - `tests/` — pytest
 - `report/` — Quarto report (`index.qmd`), imports functions from `src/`, contains no logic
 - `data/` — raw + processed data, gitignored, recreated by the download script
+- `reference/crowd_periods.csv` — hand-curated behind-closed-doors / limited-crowd periods per league,
+  each with a source URL and confidence (football-data.co.uk has no attendance data)
 
 ## Commands
 ```bash
