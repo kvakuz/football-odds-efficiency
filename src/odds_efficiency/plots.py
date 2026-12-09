@@ -205,6 +205,69 @@ def profit_vs_clv(bets: pd.DataFrame, subtitle: str) -> plt.Figure:
     return fig
 
 
+def home_win_by_phase(table: pd.DataFrame) -> plt.Figure:
+    """Actual (with 95% CI) vs market-implied home win rate per phase.
+
+    ``table`` is :func:`covid.adjustment_speed` (index = phase labels).
+    """
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    x = np.arange(len(table))
+    actual = 100 * table["home_win"]
+    err = [
+        100 * (table["home_win"] - table["home_win_low"]),
+        100 * (table["home_win_high"] - table["home_win"]),
+    ]
+    ax.errorbar(
+        x - 0.08,
+        actual,
+        yerr=err,
+        fmt="o",
+        color=BLUE,
+        ms=7,
+        mec="white",
+        mew=1.5,
+        elinewidth=1.4,
+        label="Actual home win rate (95% CI)",
+    )
+    ax.plot(
+        x + 0.08,
+        100 * table["implied_home"],
+        "D",
+        color=ORANGE,
+        ms=7,
+        mec="white",
+        mew=1.5,
+        label="Implied by Pinnacle closing odds",
+    )
+    for xi, a, n in zip(x, actual, table["n"], strict=True):
+        ax.annotate(
+            f"{a:.1f}%\nn={n:,}",
+            (xi - 0.08, a),
+            xytext=(-12, 0),
+            textcoords="offset points",
+            ha="right",
+            va="center",
+            color=INK,
+            fontsize=8.5,
+        )
+    ticks = [
+        str(i).replace("empty, ", "Empty stadiums,\n").replace("normal", "Normal")
+        for i in table.index
+    ]
+    ax.set_xticks(x, ticks)
+    ax.set_xlim(-0.7, len(x) - 0.5)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    ax.set_ylabel("Home win rate", color=INK_2, fontsize=9.5)
+    ax.legend(frameon=False, fontsize=9, loc="upper right", labelcolor=INK)
+    _style(
+        ax,
+        "Without fans, home teams won less — and the odds mostly kept up",
+        "All 6 leagues. Weeks counted from each league's first behind-closed-doors match.",
+    )
+    fig.tight_layout()
+    return fig
+
+
 def save(fig: plt.Figure, name: str) -> Path:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     path = FIG_DIR / f"{name}.png"

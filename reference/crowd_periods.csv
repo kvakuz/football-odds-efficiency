@@ -1,0 +1,22 @@
+league,start,end,status,confidence,note,source
+Bundesliga,2020-05-16,2020-06-27,empty,high,Restart of 2019/20 behind closed doors,https://www.goal.com/en/news/bundesliga-matches-played-behind-closed-doors-coronavirus/mbdsj9ufkq9s1nkgu9e6213uc
+Bundesliga,2020-09-18,2020-11-01,limited,high,Up to 20% capacity subject to local infection rates,https://www.thescore.com/deu_fed/news/2045374
+Bundesliga,2020-11-02,2021-05-22,empty,high,Federal decision of 28 Oct 2020; closed doors to end of season,https://www.thescore.com/bund/news/2093925
+Premier League,2020-06-17,2020-07-26,empty,high,Restart of 2019/20 behind closed doors,https://www.nbcsports.com/soccer/news/premier-league-fans-return-details
+Premier League,2020-09-12,2020-12-01,empty,high,2020/21 start behind closed doors until 2 Dec 2020,https://www.gov.uk/government/news/culture-secretary-announces-return-of-fans-to-elite-sports-events-and-reopening-of-grassroots-sport-from-2-december
+Premier League,2020-12-02,2020-12-31,limited,medium,"Up to 2,000 fans in tier-2 areas; London back to tier 3 from 16 Dec",https://www.insideworldfootball.com/2020/12/15/london-lockdown-recloses-stadia-premier-leagues-six-capital-teams/
+Premier League,2021-01-01,2021-05-17,empty,medium,National lockdown; end date = roadmap step 3 (from memory; not confirmed by a source),
+Premier League,2021-05-18,2021-05-23,limited,medium,"Last two rounds with up to 10,000 fans (from memory; not confirmed by a source)",
+La Liga,2020-06-11,2020-07-19,empty,high,Restart of 2019/20 behind closed doors,https://EN.wikipedia.com/wiki/2020-21_La_Liga
+La Liga,2020-09-12,2021-05-15,empty,high,Closed doors until fans returned to two Valencia-region matches on 16 May 2021,https://worldsoccertalk.com/afp/after-long-absence-fans-return-for-two-la-liga-matches-20210516-CMS-334086.html
+La Liga,2021-05-16,2021-05-23,limited,high,Small crowds in some regions,https://www.euronews.com/2021/05/17/spanish-football-recovery-up-to-5-000-fans-heading-to-la-liga-games
+Serie A,2020-06-20,2020-08-02,empty,high,Restart of 2019/20 behind closed doors,https://www.insideworldfootball.com/2020/09/21/coronavirus-rules-relaxed-allow-1000-fans-serie-matches/
+Serie A,2020-09-19,2020-09-19,empty,high,Opening Saturday of 2020/21 behind closed doors,https://sg.news.yahoo.com/italy-allow-1-000-fans-022631020.html
+Serie A,2020-09-20,2020-10-25,limited,high,"Up to 1,000 fans",https://www.insideworldfootball.com/2020/09/21/coronavirus-rules-relaxed-allow-1000-fans-serie-matches/
+Serie A,2020-10-26,2021-05-23,empty,high,Closed doors from Milan-Roma on 26 Oct 2020 to end of season,https://www.insideworldfootball.com/2020/10/27/coronavirus-italy-shutters-serie-stadia-another-month/
+Ligue 1,2020-08-21,2020-10-29,limited,high,"Up to 5,000 fans; some matches closed by local decisions",https://psgtalk.com/2020/08/5000-spectator-limit-in-france-extended-until-late-october/
+Ligue 1,2020-10-30,2021-05-18,empty,medium,Closed doors from matchday 9; end date conservative (possible small crowds from 19 May 2021),https://www.asmonaco.com/en/as-monaco-girondins-de-bordeaux-a-huis-clos/
+Ekstraklasa,2020-05-29,2020-06-18,empty,high,Restart of 2019/20 behind closed doors,https://www.gov.pl/web/koronawirus/premier-od-19-czerwca-czesciowo-otwieramy-stadiony-pilkarskie
+Ekstraklasa,2020-06-19,2020-10-23,limited,high,25% capacity from 19 Jun 2020,https://www.gov.pl/web/koronawirus/premier-od-19-czerwca-czesciowo-otwieramy-stadiony-pilkarskie
+Ekstraklasa,2020-10-24,2021-05-14,empty,low,"Start date approximate (red-zone rules, Oct 2020); PZPN: most 2020/21 matches without spectators",https://cdn.laczynaspilka.pl/cms2/prod/sites/default/files/2021-07/2020_21_caly_sezon_organizacja_bezpieczenstwo_doibi_pzpn_final.pdf
+Ekstraklasa,2021-05-15,2021-05-16,limited,medium,25% capacity from 15 May 2021,https://www.pap.pl/aktualnosci/news%2C861713%2Cw-polowie-maja-kibice-moga-czesciowo-wrocic-na-stadiony.html
