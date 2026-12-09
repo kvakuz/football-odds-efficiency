@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kacper Kwak">
+<meta name="dcterms.date" content="2026-12-09">
+
+<title>Are Football Betting Markets Efficient?</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-c2e55264ed47ce3b2e0326a2269f9400.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#data" id="toc-data" class="nav-link active" data-scroll-target="#data"><span class="header-section-number">1</span> Data</a></li>
+  <li><a href="#from-odds-to-probabilities" id="toc-from-odds-to-probabilities" class="nav-link" data-scroll-target="#from-odds-to-probabilities"><span class="header-section-number">2</span> From odds to probabilities</a></li>
+  <li><a href="#q1-is-there-a-favourite-longshot-bias" id="toc-q1-is-there-a-favourite-longshot-bias" class="nav-link" data-scroll-target="#q1-is-there-a-favourite-longshot-bias"><span class="header-section-number">3</span> Q1: Is there a favourite-longshot bias?</a></li>
+  <li><a href="#q2-sharp-vs-soft-bookmaker" id="toc-q2-sharp-vs-soft-bookmaker" class="nav-link" data-scroll-target="#q2-sharp-vs-soft-bookmaker"><span class="header-section-number">4</span> Q2: Sharp vs soft bookmaker</a></li>
+  <li><a href="#q3-can-a-simple-strategy-beat-the-market" id="toc-q3-can-a-simple-strategy-beat-the-market" class="nav-link" data-scroll-target="#q3-can-a-simple-strategy-beat-the-market"><span class="header-section-number">5</span> Q3: Can a simple strategy beat the market?</a></li>
+  <li><a href="#q4-natural-experiment-empty-stadiums" id="toc-q4-natural-experiment-empty-stadiums" class="nav-link" data-scroll-target="#q4-natural-experiment-empty-stadiums"><span class="header-section-number">6</span> Q4: Natural experiment, empty stadiums</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">7</span> Limitations</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">8</span> Reproducibility</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Are Football Betting Markets Efficient?</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<p class="subtitle lead">Favourite-longshot bias, sharp vs soft bookmakers, strategy backtests and an empty-stadium natural experiment</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kacper Kwak </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 9, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="setup" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Setup: load data and helpers</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Markdown</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency <span class="im">import</span> plots</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.calibration <span class="im">import</span> (</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    calibration_regression, calibration_table, forecast_scores, to_long,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.compare <span class="im">import</span> (</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    encompassing_regression, margin_by_season, paired_log_loss_test,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.covid <span class="im">import</span> add_covid_columns, adjustment_speed, home_advantage_table</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.data <span class="im">import</span> load_matches</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.strategies <span class="im">import</span> (</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    ODDS_RANGE_GRID, VALUE_GRID, back_favourites, build_bets, evaluate,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    in_sample_best, odds_range, value_bets, walk_forward,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>matches <span class="op">=</span> load_matches()</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>top5 <span class="op">=</span> matches[matches[<span class="st">"league"</span>] <span class="op">!=</span> <span class="st">"Ekstraklasa"</span>]</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pct(x, d<span class="op">=</span><span class="dv">1</span>, sign<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> x<span class="sc">:</span><span class="op">+</span><span class="sc">.</span>{d}f<span class="sc">}</span><span class="ss">%"</span> <span class="cf">if</span> sign <span class="cf">else</span> <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> x<span class="sc">:.</span>{d}f<span class="sc">}</span><span class="ss">%"</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pp(x, d<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> x<span class="sc">:</span><span class="op">+</span><span class="sc">.</span>{d}f<span class="sc">}</span><span class="ss"> pp"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Key findings
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>The favourite-longshot bias is mostly a margin artefact.</strong> With naive (proportional) margin removal, Pinnacle’s closing odds look biased (β = 1.048, p &lt; 0.001). Once the margin is removed with Shin’s or the power method, the bias is no longer significant (p = 0.10 and 0.57). For bettors the bias is still real: backing heavy favourites loses 1.6% per bet, while backing 16+ longshots loses 24%.</li>
+<li><strong>The soft bookmaker isn’t a worse forecaster, just a more expensive one.</strong> Given Pinnacle’s probabilities, Bet365’s add no information (encompassing coefficient p = 0.62). The difference is price: a median margin of about 5.4% vs 2.4%.</li>
+<li><strong>No simple strategy reliably beats the market.</strong> At a single bookmaker nothing beats the margin. An “in-sample significant” odds-range rule fails walk-forward validation. Value bets at the best market price beat Pinnacle’s closing line every season (mean CLV +4.9%), yet realised out-of-sample profit was -4.9%: too noisy to confirm, and not attainable in practice.</li>
+<li><strong>Empty stadiums cut home advantage, and the odds mostly kept up.</strong> Without fans, the home win rate fell from 45.0% to 40.0%. Bookmakers priced most of that drop in immediately, though home teams still won 1.7 percentage points less often than implied (borderline significant).</li>
+</ol>
+</div>
+</div>
+<section id="data" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Data</h1>
+<p>Match results and pre-match 1X2 odds come from <a href="https://www.football-data.co.uk/">football-data.co.uk</a>. The sample covers the top-5 European leagues and Poland’s Ekstraklasa over 14 complete seasons, <strong>2012/13–2025/26</strong>. It starts in 2012/13 because that is the first season with Pinnacle closing odds.</p>
+<div class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>coverage <span class="op">=</span> matches.groupby(<span class="st">"league"</span>).agg(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    matches<span class="op">=</span>(<span class="st">"result"</span>, <span class="st">"size"</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    seasons<span class="op">=</span>(<span class="st">"season"</span>, <span class="st">"nunique"</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>{</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle (pre-match)"</span>: (<span class="st">"pin_h"</span>, <span class="kw">lambda</span> s: s.notna().mean()),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle (closing)"</span>: (<span class="st">"pin_close_h"</span>, <span class="kw">lambda</span> s: s.notna().mean()),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Bet365 (pre-match)"</span>: (<span class="st">"b365_h"</span>, <span class="kw">lambda</span> s: s.notna().mean()),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Best market price"</span>: (<span class="st">"max_h"</span>, <span class="kw">lambda</span> s: s.notna().mean()),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>coverage.style.<span class="bu">format</span>({<span class="st">"matches"</span>: <span class="st">"</span><span class="sc">{:,}</span><span class="st">"</span>, <span class="op">**</span>{c: <span class="st">"</span><span class="sc">{:.0%}</span><span class="st">"</span> <span class="cf">for</span> c <span class="kw">in</span> coverage.columns[<span class="dv">2</span>:]}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-data" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Matches and odds coverage by league.
+</figcaption>
+<div aria-describedby="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<style type="text/css">
+</style>
+
+<table id="T_b8482" class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_b8482_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">matches</th>
+<th id="T_b8482_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">seasons</th>
+<th id="T_b8482_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Pinnacle (pre-match)</th>
+<th id="T_b8482_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Pinnacle (closing)</th>
+<th id="T_b8482_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Bet365 (pre-match)</th>
+<th id="T_b8482_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">Best market price</th>
+</tr>
+<tr class="even">
+<th class="index_name level0" data-quarto-table-cell-role="th">league</th>
+<th class="blank col0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col1" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col2" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col3" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col4" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col5" data-quarto-table-cell-role="th">&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_b8482_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Bundesliga</th>
+<td id="T_b8482_row0_col0" class="data row0 col0">4,284</td>
+<td id="T_b8482_row0_col1" class="data row0 col1">14</td>
+<td id="T_b8482_row0_col2" class="data row0 col2">96%</td>
+<td id="T_b8482_row0_col3" class="data row0 col3">96%</td>
+<td id="T_b8482_row0_col4" class="data row0 col4">100%</td>
+<td id="T_b8482_row0_col5" class="data row0 col5">100%</td>
+</tr>
+<tr class="even">
+<th id="T_b8482_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Ekstraklasa</th>
+<td id="T_b8482_row1_col0" class="data row1 col0">4,082</td>
+<td id="T_b8482_row1_col1" class="data row1 col1">14</td>
+<td id="T_b8482_row1_col2" class="data row1 col2">0%</td>
+<td id="T_b8482_row1_col3" class="data row1 col3">95%</td>
+<td id="T_b8482_row1_col4" class="data row1 col4">0%</td>
+<td id="T_b8482_row1_col5" class="data row1 col5">0%</td>
+</tr>
+<tr class="odd">
+<th id="T_b8482_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">La Liga</th>
+<td id="T_b8482_row2_col0" class="data row2 col0">5,320</td>
+<td id="T_b8482_row2_col1" class="data row2 col1">14</td>
+<td id="T_b8482_row2_col2" class="data row2 col2">96%</td>
+<td id="T_b8482_row2_col3" class="data row2 col3">96%</td>
+<td id="T_b8482_row2_col4" class="data row2 col4">100%</td>
+<td id="T_b8482_row2_col5" class="data row2 col5">100%</td>
+</tr>
+<tr class="even">
+<th id="T_b8482_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">Ligue 1</th>
+<td id="T_b8482_row3_col0" class="data row3 col0">4,997</td>
+<td id="T_b8482_row3_col1" class="data row3 col1">14</td>
+<td id="T_b8482_row3_col2" class="data row3 col2">97%</td>
+<td id="T_b8482_row3_col3" class="data row3 col3">97%</td>
+<td id="T_b8482_row3_col4" class="data row3 col4">100%</td>
+<td id="T_b8482_row3_col5" class="data row3 col5">100%</td>
+</tr>
+<tr class="odd">
+<th id="T_b8482_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">Premier League</th>
+<td id="T_b8482_row4_col0" class="data row4 col0">5,320</td>
+<td id="T_b8482_row4_col1" class="data row4 col1">14</td>
+<td id="T_b8482_row4_col2" class="data row4 col2">97%</td>
+<td id="T_b8482_row4_col3" class="data row4 col3">97%</td>
+<td id="T_b8482_row4_col4" class="data row4 col4">100%</td>
+<td id="T_b8482_row4_col5" class="data row4 col5">100%</td>
+</tr>
+<tr class="even">
+<th id="T_b8482_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">Serie A</th>
+<td id="T_b8482_row5_col0" class="data row5 col0">5,320</td>
+<td id="T_b8482_row5_col1" class="data row5 col1">14</td>
+<td id="T_b8482_row5_col2" class="data row5 col2">96%</td>
+<td id="T_b8482_row5_col3" class="data row5 col3">97%</td>
+<td id="T_b8482_row5_col4" class="data row5 col4">100%</td>
+<td id="T_b8482_row5_col5" class="data row5 col5">100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The download script reconciles two CSV formats and a 2019/20 column rename. A bookmaker’s line is invalidated if any price is ≤ 1. Ekstraklasa files only contain closing odds, so it is used in the calibration (Q1) and COVID (Q4) analyses but not in Q2–Q3.</p>
+<p>The bookmakers play different roles in the analysis:</p>
+<ul>
+<li><strong>Pinnacle</strong> is the <em>sharp</em> benchmark: a low-margin bookmaker known for accepting large bets from professionals.</li>
+<li><strong>Bet365</strong> is a typical <em>soft</em> retail bookmaker.</li>
+<li><strong>Best market price</strong> (<code>max</code>) is the highest price available across the bookmakers that football-data.co.uk tracks.</li>
+</ul>
+</section>
+<section id="from-odds-to-probabilities" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> From odds to probabilities</h1>
+<p>Decimal odds <span class="math inline">\(o_i\)</span> imply raw probabilities <span class="math inline">\(\pi_i = 1/o_i\)</span>. These sum to more than one, and the excess (the <em>overround</em>) is the bookmaker’s margin. <em>How</em> that margin is removed matters:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Fair probability</th>
+<th>Assumption</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Proportional</td>
+<td><span class="math inline">\(p_i = \pi_i / \sum_j \pi_j\)</span></td>
+<td>margin spread in proportion to probability</td>
+</tr>
+<tr class="even">
+<td>Power</td>
+<td><span class="math inline">\(p_i = \pi_i^{k}\)</span>, with <span class="math inline">\(k\)</span> such that <span class="math inline">\(\sum p_i = 1\)</span></td>
+<td>relatively more margin on longshots</td>
+</tr>
+<tr class="odd">
+<td>Shin (1993)</td>
+<td><span class="math inline">\(p_i = \dfrac{\sqrt{z^2 + 4(1-z)\,\pi_i^2/\Pi} - z}{2(1-z)}\)</span>, with <span class="math inline">\(z\)</span> such that <span class="math inline">\(\sum p_i = 1\)</span></td>
+<td>the margin protects against a share <span class="math inline">\(z\)</span> of insider money</td>
+</tr>
+</tbody>
+</table>
+<p>Both Shin and power load relatively more of the margin onto longshots. If the bookmaker really prices that way, the proportional method will <em>overstate</em> longshot probabilities and create an apparent bias where there is none.</p>
+</section>
+<section id="q1-is-there-a-favourite-longshot-bias" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Q1: Is there a favourite-longshot bias?</h1>
+<p>Each match contributes three (match, outcome) observations, exactly one of which wins. Calibration is tested with a logistic regression of the outcome on the log-odds of the fair probability:</p>
+<p><span class="math display">\[\operatorname{logit} P(\text{win}) = \alpha + \beta \cdot \operatorname{logit}(p)\]</span></p>
+<p>A calibrated market has <span class="math inline">\(\alpha = 0,\ \beta = 1\)</span>. A value of <span class="math inline">\(\beta &gt; 1\)</span> means true probabilities are <em>more extreme</em> than the odds say: favourites win more and longshots less than implied. That is the favourite-longshot bias. Standard errors are clustered by match because the three outcomes of a match are not independent.</p>
+<div class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    method: {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"α"</span>: <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>alpha<span class="sc">:+.3f}</span><span class="ss">"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"β"</span>: <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>beta<span class="sc">:.3f}</span><span class="ss">"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"β 95% CI"</span>: <span class="ss">f"[</span><span class="sc">{</span>f<span class="sc">.</span>beta_ci[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">, </span><span class="sc">{</span>f<span class="sc">.</span>beta_ci[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">]"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Wald p (α=0, β=1)"</span>: <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>wald_pvalue<span class="sc">:.4f}</span><span class="ss">"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Observations"</span>: <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>n_obs<span class="sc">:,}</span><span class="ss">"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> method, f <span class="kw">in</span> {m.title(): f <span class="cf">for</span> m, f <span class="kw">in</span> fits.items()}.items()</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>}).T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-calibration" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Calibration regression, Pinnacle closing odds, all six leagues.
+</figcaption>
+<div aria-describedby="tbl-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">α</th>
+<th data-quarto-table-cell-role="th">β</th>
+<th data-quarto-table-cell-role="th">β 95% CI</th>
+<th data-quarto-table-cell-role="th">Wald p (α=0, β=1)</th>
+<th data-quarto-table-cell-role="th">Observations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Proportional</th>
+<td>+0.031</td>
+<td>1.048</td>
+<td>[1.020, 1.076]</td>
+<td>0.0000</td>
+<td>84,810</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Shin</th>
+<td>+0.014</td>
+<td>1.022</td>
+<td>[0.994, 1.049]</td>
+<td>0.0996</td>
+<td>84,810</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Power</th>
+<td>+0.007</td>
+<td>1.011</td>
+<td>[0.983, 1.038]</td>
+<td>0.5697</td>
+<td>84,810</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div id="cell-fig-excess" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>plots.excess_win_rate({<span class="st">"Proportional"</span>: tab_prop, <span class="st">"Shin"</span>: tab_shin})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-excess" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-excess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-excess-output-1.png" width="1183" height="675" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-excess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Actual minus implied win rate by odds bucket. The proportional method shows a favourite-longshot pattern; Shin removes most of it.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>For a bettor, what matters is the return at the quoted odds, and that does not depend on how we remove the margin:</p>
+<div id="cell-fig-roi" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>plots.roi_by_odds(tab_prop)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-roi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-roi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-roi-output-1.png" width="1185" height="675" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-roi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Average return of a 1-unit bet at Pinnacle closing odds, by odds bucket.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Results differ by league. Serie A keeps a significant bias even after Shin, while the Bundesliga and Ekstraklasa lean the other way:</p>
+<div class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> {}</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> league, g <span class="kw">in</span> matches.groupby(<span class="st">"league"</span>):</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> {}</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> method <span class="kw">in</span> (<span class="st">"proportional"</span>, <span class="st">"shin"</span>):</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> calibration_regression(to_long(g, <span class="st">"pin_close"</span>, method))</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        cell <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>beta<span class="sc">:.3f}</span><span class="ss"> [</span><span class="sc">{</span>f<span class="sc">.</span>beta_ci[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>f<span class="sc">.</span>beta_ci[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">]"</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        row[method.title()] <span class="op">=</span> <span class="ss">f"**</span><span class="sc">{</span>cell<span class="sc">}</span><span class="ss">**"</span> <span class="cf">if</span> f.wald_pvalue <span class="op">&lt;</span> <span class="fl">0.05</span> <span class="cf">else</span> cell</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    rows[league] <span class="op">=</span> row</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>Markdown(pd.DataFrame(rows).T.to_markdown())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-calibration-league" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="7">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-calibration-league-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: β by league (Pinnacle closing odds). Bold: H₀ α=0, β=1 rejected at 5%.
+</figcaption>
+<div aria-describedby="tbl-calibration-league-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="7">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Proportional</th>
+<th style="text-align: left;">Shin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bundesliga</td>
+<td style="text-align: left;">0.976 [0.91, 1.05]</td>
+<td style="text-align: left;">0.951 [0.88, 1.02]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ekstraklasa</td>
+<td style="text-align: left;">0.970 [0.88, 1.06]</td>
+<td style="text-align: left;"><strong>0.945 [0.85, 1.04]</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">La Liga</td>
+<td style="text-align: left;"><strong>1.067 [1.00, 1.13]</strong></td>
+<td style="text-align: left;">1.039 [0.98, 1.10]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ligue 1</td>
+<td style="text-align: left;">1.057 [0.99, 1.13]</td>
+<td style="text-align: left;">1.032 [0.96, 1.10]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Premier League</td>
+<td style="text-align: left;">1.050 [0.99, 1.11]</td>
+<td style="text-align: left;">1.024 [0.96, 1.09]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Serie A</td>
+<td style="text-align: left;"><strong>1.113 [1.05, 1.18]</strong></td>
+<td style="text-align: left;"><strong>1.086 [1.02, 1.15]</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pinnacle’s closing prices are close to calibrated once the margin is modelled correctly. The longshot penalty bettors pay is mostly <em>margin</em>, loaded onto longshots, rather than mispricing. A study that uses only proportional normalisation would wrongly conclude that the market is biased.</p>
+</div>
+</div>
+</section>
+<section id="q2-sharp-vs-soft-bookmaker" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Q2: Sharp vs soft bookmaker</h1>
+<p>All comparisons use a <strong>common sample</strong>, meaning matches where both bookmakers offer a complete line. Otherwise score differences could come from different matches rather than different forecasters.</p>
+<div id="cell-fig-margins" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plots.margin_over_time(margins, {<span class="st">"b365"</span>: <span class="st">"Bet365"</span>, <span class="st">"pin"</span>: <span class="st">"Pinnacle"</span>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-margins" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-margins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-margins-output-1.png" width="1234" height="675" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-margins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Median margin per season, top-5 leagues.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Forecast accuracy is compared with a Diebold–Mariano-style paired test on per-match log loss:</p>
+<div class="cell" data-execution_count="9">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    label: {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Matches"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>n<span class="sc">:,}</span><span class="ss">"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Log loss A"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>loss_a<span class="sc">:.4f}</span><span class="ss">"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Log loss B"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>loss_b<span class="sc">:.4f}</span><span class="ss">"</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Difference (A − B)"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>mean_diff<span class="sc">:+.5f}</span><span class="ss">"</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"p-value"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>p_value<span class="sc">:.4f}</span><span class="ss">"</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> label, t <span class="kw">in</span> {</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle vs Bet365 (pre-match)"</span>: t_open,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle vs Bet365 (closing, 2019/20+)"</span>: t_close,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle closing vs pre-match"</span>: t_time,</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    }.items()</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>}).T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-logloss" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="9">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logloss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Paired log-loss tests (Shin probabilities, top-5 leagues). Negative difference = first bookmaker better.
+</figcaption>
+<div aria-describedby="tbl-logloss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Matches</th>
+<th data-quarto-table-cell-role="th">Log loss A</th>
+<th data-quarto-table-cell-role="th">Log loss B</th>
+<th data-quarto-table-cell-role="th">Difference (A − B)</th>
+<th data-quarto-table-cell-role="th">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Pinnacle vs Bet365 (pre-match)</th>
+<td>24,362</td>
+<td>0.9653</td>
+<td>0.9658</td>
+<td>-0.00058</td>
+<td>0.0032</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Pinnacle vs Bet365 (closing, 2019/20+)</th>
+<td>11,604</td>
+<td>0.9685</td>
+<td>0.9689</td>
+<td>-0.00044</td>
+<td>0.1391</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Pinnacle closing vs pre-match</th>
+<td>24,359</td>
+<td>0.9628</td>
+<td>0.9653</td>
+<td>-0.00252</td>
+<td>0.0000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>A forecast-encompassing regression asks whether Bet365 contains <em>any</em> information that Pinnacle lacks:</p>
+<p><span class="math display">\[\operatorname{logit} P(\text{win}) = c + a \cdot \operatorname{logit}(p_\text{Pinnacle}) + b \cdot \operatorname{logit}(p_\text{Bet365})\]</span></p>
+<div class="cell" data-execution_count="10">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>enc.rename(index<span class="op">=</span>{<span class="st">"const"</span>: <span class="st">"constant"</span>, <span class="st">"pin"</span>: <span class="st">"Pinnacle"</span>, <span class="st">"b365"</span>: <span class="st">"Bet365"</span>}).<span class="bu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-encompassing" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="10">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-encompassing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Forecast-encompassing regression (pre-match odds, match-clustered SEs).
+</figcaption>
+<div aria-describedby="tbl-encompassing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">coef</th>
+<th data-quarto-table-cell-role="th">se</th>
+<th data-quarto-table-cell-role="th">p_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">constant</th>
+<td>0.0179</td>
+<td>0.0095</td>
+<td>0.0607</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Pinnacle</th>
+<td>1.1344</td>
+<td>0.2126</td>
+<td>0.0000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Bet365</th>
+<td>-0.1064</td>
+<td>0.2117</td>
+<td>0.6154</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pinnacle is statistically better than Bet365, but only by a tiny margin. Bet365 adds nothing once Pinnacle is known, and the two are similarly calibrated. <strong>Timing matters more than the bookmaker</strong>: Pinnacle’s closing line improves on its own earlier price by about 4× the Pinnacle–Bet365 gap. The practical difference between sharp and soft is the price, about 2.9 percentage points of margin.</p>
+</div>
+</div>
+</section>
+<section id="q3-can-a-simple-strategy-beat-the-market" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Q3: Can a simple strategy beat the market?</h1>
+<p>Every strategy places flat 1-unit bets. Each strategy parameter is chosen <strong>walk-forward</strong>: for every season from 2015/16, the parameter that performed best on <em>all earlier</em> seasons is used to bet the next season. Only those out-of-sample bets are reported. ROI confidence intervals come from a bootstrap that resamples whole match days.</p>
+<p>The strategies:</p>
+<ul>
+<li><strong>Favourites:</strong> bet on the sharp favourite in every match.</li>
+<li><strong>Odds range:</strong> bet on every outcome priced in a range <span class="math inline">\([l, h)\)</span>, chosen from 21 combinations. This exploits a favourite-longshot bias if one exists.</li>
+<li><strong>Value bets:</strong> bet when the available price beats Pinnacle’s fair price, <span class="math inline">\(p_\text{Pinnacle} \cdot o - 1 &gt; \text{threshold}\)</span>.</li>
+</ul>
+<p><strong>Closing line value (CLV)</strong> compares the price taken with Pinnacle’s fair <em>closing</em> price. It estimates the edge with far less noise than realised profit.</p>
+<div class="cell" data-execution_count="11">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> row(selected):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> evaluate(selected)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Bets"</span>: <span class="ss">f"</span><span class="sc">{</span>r<span class="sc">.</span>n_bets<span class="sc">:,}</span><span class="ss">"</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ROI"</span>: pct(r.roi, sign<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ROI 95% CI"</span>: <span class="ss">f"[</span><span class="sc">{</span>pct(r.roi_low, sign<span class="op">=</span><span class="va">True</span>)<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>pct(r.roi_high, sign<span class="op">=</span><span class="va">True</span>)<span class="sc">}</span><span class="ss">]"</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Mean CLV"</span>: pct(r.mean_clv, sign<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>p_b365, _ <span class="op">=</span> in_sample_best(bets_b365, odds_range, ODDS_RANGE_GRID)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>p_max, _ <span class="op">=</span> in_sample_best(bets_max, odds_range, ODDS_RANGE_GRID)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Favourites @ Bet365"</span>: row(bets_b365[back_favourites(bets_b365)]),</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Odds range @ Bet365, IS best </span><span class="sc">{</span>p_b365<span class="sc">}</span><span class="ss">"</span>: row(bets_b365[odds_range(bets_b365, p_b365)]),</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Odds range @ best price, IS best </span><span class="sc">{</span>p_max<span class="sc">}</span><span class="ss">"</span>: row(bets_max[odds_range(bets_max, p_max)]),</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Odds range @ best price, WF"</span>: row(walk_forward(bets_max, odds_range, ODDS_RANGE_GRID)),</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Value bets @ Bet365, WF"</span>: row(walk_forward(bets_b365, value_bets, VALUE_GRID)),</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Value bets @ best price, WF"</span>: row(wf_value),</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>}).T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-strategies" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="11">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-strategies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Strategy results (top-5 leagues). IS = in-sample best of the grid, WF = walk-forward out-of-sample.
+</figcaption>
+<div aria-describedby="tbl-strategies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Bets</th>
+<th data-quarto-table-cell-role="th">ROI</th>
+<th data-quarto-table-cell-role="th">ROI 95% CI</th>
+<th data-quarto-table-cell-role="th">Mean CLV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Favourites @ Bet365</th>
+<td>24,357</td>
+<td>-3.3%</td>
+<td>[-4.5%, -2.1%]</td>
+<td>-4.0%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Odds range @ Bet365, IS best (1.25, 1.5)</th>
+<td>3,516</td>
+<td>-0.9%</td>
+<td>[-3.0%, +1.1%]</td>
+<td>-3.4%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Odds range @ best price, IS best (1.25, 1.5)</th>
+<td>3,157</td>
+<td>+2.3%</td>
+<td>[+0.1%, +4.5%]</td>
+<td>+0.4%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Odds range @ best price, WF</th>
+<td>4,088</td>
+<td>+1.6%</td>
+<td>[-3.3%, +6.5%]</td>
+<td>-0.4%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Value bets @ Bet365, WF</th>
+<td>1,663</td>
+<td>+0.4%</td>
+<td>[-9.0%, +10.3%]</td>
+<td>-0.2%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Value bets @ best price, WF</th>
+<td>2,705</td>
+<td>-4.9%</td>
+<td>[-13.4%, +3.8%]</td>
+<td>+4.9%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div id="cell-fig-clv" class="cell" data-execution_count="12">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>plots.profit_vs_clv(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    wf_value,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Value bets at the best market price, walk-forward out-of-sample, </span><span class="sc">{</span><span class="bu">len</span>(wf_value)<span class="sc">:,}</span><span class="ss"> bets."</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-clv" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-clv-output-1.png" width="1181" height="675" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Cumulative realised profit vs profit expected from closing line value, walk-forward value bets at the best market price.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="13">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>wf_value.groupby(<span class="st">"season"</span>).agg(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    bets<span class="op">=</span>(<span class="st">"profit"</span>, <span class="st">"size"</span>),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    threshold<span class="op">=</span>(<span class="st">"param"</span>, <span class="st">"first"</span>),</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    ROI<span class="op">=</span>(<span class="st">"profit"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    CLV<span class="op">=</span>(<span class="st">"clv"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>).style.<span class="bu">format</span>({<span class="st">"ROI"</span>: <span class="st">"</span><span class="sc">{:+.1%}</span><span class="st">"</span>, <span class="st">"CLV"</span>: <span class="st">"</span><span class="sc">{:+.1%}</span><span class="st">"</span>, <span class="st">"threshold"</span>: <span class="st">"</span><span class="sc">{:.0%}</span><span class="st">"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-clv-season" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="13">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clv-season-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Walk-forward value bets at the best price, by season.
+</figcaption>
+<div aria-describedby="tbl-clv-season-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="13">
+<style type="text/css">
+</style>
+
+<table id="T_30445" class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_30445_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">bets</th>
+<th id="T_30445_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">threshold</th>
+<th id="T_30445_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">ROI</th>
+<th id="T_30445_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">CLV</th>
+</tr>
+<tr class="even">
+<th class="index_name level0" data-quarto-table-cell-role="th">season</th>
+<th class="blank col0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col1" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col2" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col3" data-quarto-table-cell-role="th">&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_30445_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">2015/16</th>
+<td id="T_30445_row0_col0" class="data row0 col0">194</td>
+<td id="T_30445_row0_col1" class="data row0 col1">5%</td>
+<td id="T_30445_row0_col2" class="data row0 col2">-29.8%</td>
+<td id="T_30445_row0_col3" class="data row0 col3">+8.9%</td>
+</tr>
+<tr class="even">
+<th id="T_30445_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">2016/17</th>
+<td id="T_30445_row1_col0" class="data row1 col0">205</td>
+<td id="T_30445_row1_col1" class="data row1 col1">5%</td>
+<td id="T_30445_row1_col2" class="data row1 col2">+0.0%</td>
+<td id="T_30445_row1_col3" class="data row1 col3">+6.2%</td>
+</tr>
+<tr class="odd">
+<th id="T_30445_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">2017/18</th>
+<td id="T_30445_row2_col0" class="data row2 col0">265</td>
+<td id="T_30445_row2_col1" class="data row2 col1">5%</td>
+<td id="T_30445_row2_col2" class="data row2 col2">+10.0%</td>
+<td id="T_30445_row2_col3" class="data row2 col3">+5.9%</td>
+</tr>
+<tr class="even">
+<th id="T_30445_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">2018/19</th>
+<td id="T_30445_row3_col0" class="data row3 col0">173</td>
+<td id="T_30445_row3_col1" class="data row3 col1">5%</td>
+<td id="T_30445_row3_col2" class="data row3 col2">-19.4%</td>
+<td id="T_30445_row3_col3" class="data row3 col3">+7.1%</td>
+</tr>
+<tr class="odd">
+<th id="T_30445_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">2019/20</th>
+<td id="T_30445_row4_col0" class="data row4 col0">344</td>
+<td id="T_30445_row4_col1" class="data row4 col1">3%</td>
+<td id="T_30445_row4_col2" class="data row4 col2">+14.6%</td>
+<td id="T_30445_row4_col3" class="data row4 col3">+3.8%</td>
+</tr>
+<tr class="even">
+<th id="T_30445_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">2020/21</th>
+<td id="T_30445_row5_col0" class="data row5 col0">409</td>
+<td id="T_30445_row5_col1" class="data row5 col1">3%</td>
+<td id="T_30445_row5_col2" class="data row5 col2">+3.6%</td>
+<td id="T_30445_row5_col3" class="data row5 col3">+3.9%</td>
+</tr>
+<tr class="odd">
+<th id="T_30445_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">2021/22</th>
+<td id="T_30445_row6_col0" class="data row6 col0">165</td>
+<td id="T_30445_row6_col1" class="data row6 col1">5%</td>
+<td id="T_30445_row6_col2" class="data row6 col2">-41.1%</td>
+<td id="T_30445_row6_col3" class="data row6 col3">+3.3%</td>
+</tr>
+<tr class="even">
+<th id="T_30445_level0_row7" class="row_heading level0 row7" data-quarto-table-cell-role="th">2022/23</th>
+<td id="T_30445_row7_col0" class="data row7 col0">349</td>
+<td id="T_30445_row7_col1" class="data row7 col1">3%</td>
+<td id="T_30445_row7_col2" class="data row7 col2">+2.9%</td>
+<td id="T_30445_row7_col3" class="data row7 col3">+6.0%</td>
+</tr>
+<tr class="odd">
+<th id="T_30445_level0_row8" class="row_heading level0 row8" data-quarto-table-cell-role="th">2023/24</th>
+<td id="T_30445_row8_col0" class="data row8 col0">271</td>
+<td id="T_30445_row8_col1" class="data row8 col1">3%</td>
+<td id="T_30445_row8_col2" class="data row8 col2">-2.7%</td>
+<td id="T_30445_row8_col3" class="data row8 col3">+4.1%</td>
+</tr>
+<tr class="even">
+<th id="T_30445_level0_row9" class="row_heading level0 row9" data-quarto-table-cell-role="th">2024/25</th>
+<td id="T_30445_row9_col0" class="data row9 col0">245</td>
+<td id="T_30445_row9_col1" class="data row9 col1">3%</td>
+<td id="T_30445_row9_col2" class="data row9 col2">-18.2%</td>
+<td id="T_30445_row9_col3" class="data row9 col3">+2.7%</td>
+</tr>
+<tr class="odd">
+<th id="T_30445_level0_row10" class="row_heading level0 row10" data-quarto-table-cell-role="th">2025/26</th>
+<td id="T_30445_row10_col0" class="data row10 col0">85</td>
+<td id="T_30445_row10_col1" class="data row10 col1">3%</td>
+<td id="T_30445_row10_col2" class="data row10 col2">-27.7%</td>
+<td id="T_30445_row10_col3" class="data row10 col3">+1.8%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>How many bets would it take to <em>prove</em> an edge? With a per-bet standard deviation of 2.27, detecting a 3% edge at two standard errors needs about 22,842 bets. That is many times more than the out-of-sample record.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>At a single soft bookmaker nothing beats the margin. Backing favourites at Bet365 loses about as much as its margin.</li>
+<li>The best odds range <em>in-sample</em> looks significant, but it was chosen as the best of 21 configurations and fails walk-forward. This is overfitting in action.</li>
+<li>Value betting against Pinnacle at the best market price <strong>beats the closing line in every season</strong>, but realised profit is far too noisy to confirm the edge. Over the full sample, realised ROI tracks CLV for edges of 1–10%. The walk-forward shortfall comes from longshot “edges” above 10% (likely stale or erroneous best prices) and from an edge that has shrunk over time. I did not tune the filters after seeing these results.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="q4-natural-experiment-empty-stadiums" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Q4: Natural experiment, empty stadiums</h1>
+<p>football-data.co.uk has no attendance data. I compiled behind-closed-doors periods for each league from news and official sources into <a href="https://github.com/kvakuz/football-odds-efficiency/blob/main/reference/crowd_periods.csv"><code>reference/crowd_periods.csv</code></a>, with a source and a confidence level per period. Matches are labelled:</p>
+<ul>
+<li><strong>normal</strong>: before 8 March 2020, or from 2022/23 onwards;</li>
+<li><strong>empty</strong>: inside a documented behind-closed-doors period;</li>
+<li><strong>restricted</strong>: everything else from March 2020 to the end of 2021/22 (partial crowds, capacity caps, local closures). These matches are <strong>excluded</strong>, so uncertain dates cannot contaminate the comparison.</li>
+</ul>
+<div class="cell" data-execution_count="14">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>ha_view <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Matches"</span>: ha[<span class="st">"n"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:,}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Home win"</span>: ha[<span class="st">"home_win"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Implied home win"</span>: ha[<span class="st">"implied_home"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Actual − implied (95% CI)"</span>: [</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>pp(e)<span class="sc">}</span><span class="ss"> [</span><span class="sc">{</span>pp(lo)<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>pp(hi)<span class="sc">}</span><span class="ss">]"</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> e, lo, hi <span class="kw">in</span> <span class="bu">zip</span>(ha[<span class="st">"excess"</span>], ha[<span class="st">"excess_low"</span>], ha[<span class="st">"excess_high"</span>])</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Home goal difference"</span>: ha[<span class="st">"goal_diff"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:+.2f}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Away-bet ROI"</span>: ha[<span class="st">"away_roi"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:+.1%}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>ha.index.<span class="bu">str</span>.title().rename(<span class="st">"Crowd"</span>))</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>ha_view</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-home-advantage" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="14">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-home-advantage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8: Home advantage and market pricing with and without crowds (Pinnacle closing odds, Shin).
+</figcaption>
+<div aria-describedby="tbl-home-advantage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Matches</th>
+<th data-quarto-table-cell-role="th">Home win</th>
+<th data-quarto-table-cell-role="th">Implied home win</th>
+<th data-quarto-table-cell-role="th">Actual − implied (95% CI)</th>
+<th data-quarto-table-cell-role="th">Home goal difference</th>
+<th data-quarto-table-cell-role="th">Away-bet ROI</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Crowd</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Empty</th>
+<td>2,160</td>
+<td>40.0%</td>
+<td>41.6%</td>
+<td>-1.7 pp [-3.6 pp, +0.2 pp]</td>
+<td>+0.14</td>
+<td>+2.1%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Normal</th>
+<td>23,551</td>
+<td>45.0%</td>
+<td>44.9%</td>
+<td>+0.1 pp [-0.5 pp, +0.7 pp]</td>
+<td>+0.34</td>
+<td>-5.3%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Did the market adjust immediately, or with a lag? Phases are counted in weeks from each league’s first behind-closed-doors match. The split into weeks 0–3, 4–7 and 8+ was fixed before looking at the results.</p>
+<div id="cell-fig-covid" class="cell" data-execution_count="15">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>plots.home_win_by_phase(speed)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-covid" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-covid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-covid-output-1.png" width="1185" height="675" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-covid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Actual vs market-implied home win rate by phase.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Without fans, home goal difference fell by more than half and home teams won about 5 percentage points less often. Bookmakers priced most of the drop in from the first weeks. A residual under-adjustment of -1.7 pp (95% CI -3.6 pp to +0.2 pp) made away bets profitable on average, but it is only borderline significant. A finer split of the first two weeks shows a larger, significant lag, but I chose that split <em>after</em> seeing the data, so it is exploratory only.</p>
+</div>
+</div>
+</section>
+<section id="limitations" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Limitations</h1>
+<ul>
+<li><strong>Odds snapshots.</strong> football-data.co.uk records each bookmaker’s price once, shortly before publication, plus a closing price. Intraday movements and bet limits are not observed.</li>
+<li><strong>Best market price is not a real bookmaker.</strong> It is the maximum across many bookmakers. About 1% of these lines look erroneous (overround &lt; 0.97) and are dropped; remaining errors probably inflate apparent longshot edges. Soft bookmakers also limit or close winning accounts, so best-price strategies are not scalable.</li>
+<li><strong>Statistical power.</strong> Betting returns are very noisy. A positive CLV is strong evidence of an edge, but realised profit over a few thousand bets cannot confirm or refute it.</li>
+<li><strong>Multiple testing.</strong> Several margin methods, leagues, strategies and parameters were examined. Walk-forward validation and pre-specified splits limit, but do not remove, the risk of false discoveries.</li>
+<li><strong>Crowd periods.</strong> Some boundaries are approximate (lowest confidence: Ekstraklasa in autumn 2020; Premier League January–May 2021). The “restricted” bucket keeps these uncertain matches out of the comparison.</li>
+</ul>
+</section>
+<section id="reproducibility" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Reproducibility</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> odds_efficiency.data      <span class="co"># download &amp; clean (≈ 1 min)</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> odds_efficiency.figures   <span class="co"># README figures</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest                              <span class="co"># tests</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run quarto render report                <span class="co"># this report</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>All analysis code is in <a href="https://github.com/kvakuz/football-odds-efficiency/tree/main/src/odds_efficiency"><code>src/odds_efficiency</code></a>. This report only calls those functions.</p>
+<!-- -->
+
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Are Football Betting Markets Efficient?"</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Favourite-longshot bias, sharp vs soft bookmakers, strategy backtests and an empty-stadium natural experiment"</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Kacper Kwak"</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="an">jupyter:</span><span class="co"> python3</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Setup: load data and helpers"</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Markdown</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency <span class="im">import</span> plots</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.calibration <span class="im">import</span> (</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    calibration_regression, calibration_table, forecast_scores, to_long,</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.compare <span class="im">import</span> (</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>    encompassing_regression, margin_by_season, paired_log_loss_test,</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.covid <span class="im">import</span> add_covid_columns, adjustment_speed, home_advantage_table</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.data <span class="im">import</span> load_matches</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odds_efficiency.strategies <span class="im">import</span> (</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>    ODDS_RANGE_GRID, VALUE_GRID, back_favourites, build_bets, evaluate,</span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>    in_sample_best, odds_range, value_bets, walk_forward,</span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>matches <span class="op">=</span> load_matches()</span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>top5 <span class="op">=</span> matches[matches[<span class="st">"league"</span>] <span class="op">!=</span> <span class="st">"Ekstraklasa"</span>]</span>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pct(x, d<span class="op">=</span><span class="dv">1</span>, sign<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> x<span class="sc">:</span><span class="op">+</span><span class="sc">.</span>{d}f<span class="sc">}</span><span class="ss">%"</span> <span class="cf">if</span> sign <span class="cf">else</span> <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> x<span class="sc">:.</span>{d}f<span class="sc">}</span><span class="ss">%"</span></span>
+<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pp(x, d<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> x<span class="sc">:</span><span class="op">+</span><span class="sc">.</span>{d}f<span class="sc">}</span><span class="ss"> pp"</span></span>
+<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-45"><a href="#cb16-45" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb16-46"><a href="#cb16-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Numbers used in the text below are computed here, so prose and results never drift apart.</span></span>
+<span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a>fits <span class="op">=</span> {m: calibration_regression(to_long(matches, <span class="st">"pin_close"</span>, m))</span>
+<span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> m <span class="kw">in</span> (<span class="st">"proportional"</span>, <span class="st">"shin"</span>, <span class="st">"power"</span>)}</span>
+<span id="cb16-49"><a href="#cb16-49" aria-hidden="true" tabindex="-1"></a>tab_prop <span class="op">=</span> calibration_table(to_long(matches, <span class="st">"pin_close"</span>, <span class="st">"proportional"</span>))</span>
+<span id="cb16-50"><a href="#cb16-50" aria-hidden="true" tabindex="-1"></a>tab_shin <span class="op">=</span> calibration_table(to_long(matches, <span class="st">"pin_close"</span>, <span class="st">"shin"</span>))</span>
+<span id="cb16-51"><a href="#cb16-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-52"><a href="#cb16-52" aria-hidden="true" tabindex="-1"></a>t_open <span class="op">=</span> paired_log_loss_test(top5, <span class="st">"pin"</span>, <span class="st">"b365"</span>)</span>
+<span id="cb16-53"><a href="#cb16-53" aria-hidden="true" tabindex="-1"></a>t_close <span class="op">=</span> paired_log_loss_test(top5, <span class="st">"pin_close"</span>, <span class="st">"b365_close"</span>)</span>
+<span id="cb16-54"><a href="#cb16-54" aria-hidden="true" tabindex="-1"></a>t_time <span class="op">=</span> paired_log_loss_test(top5, <span class="st">"pin_close"</span>, <span class="st">"pin"</span>)</span>
+<span id="cb16-55"><a href="#cb16-55" aria-hidden="true" tabindex="-1"></a>enc <span class="op">=</span> encompassing_regression(top5, <span class="st">"pin"</span>, <span class="st">"b365"</span>)</span>
+<span id="cb16-56"><a href="#cb16-56" aria-hidden="true" tabindex="-1"></a>margins <span class="op">=</span> margin_by_season(top5, [<span class="st">"pin"</span>, <span class="st">"b365"</span>])</span>
+<span id="cb16-57"><a href="#cb16-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-58"><a href="#cb16-58" aria-hidden="true" tabindex="-1"></a>bets_max <span class="op">=</span> build_bets(top5, <span class="st">"max"</span>)</span>
+<span id="cb16-59"><a href="#cb16-59" aria-hidden="true" tabindex="-1"></a>bets_b365 <span class="op">=</span> build_bets(top5, <span class="st">"b365"</span>)</span>
+<span id="cb16-60"><a href="#cb16-60" aria-hidden="true" tabindex="-1"></a>wf_value <span class="op">=</span> walk_forward(bets_max, value_bets, VALUE_GRID)</span>
+<span id="cb16-61"><a href="#cb16-61" aria-hidden="true" tabindex="-1"></a>res_value <span class="op">=</span> evaluate(wf_value)</span>
+<span id="cb16-62"><a href="#cb16-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-63"><a href="#cb16-63" aria-hidden="true" tabindex="-1"></a>covid <span class="op">=</span> add_covid_columns(matches)</span>
+<span id="cb16-64"><a href="#cb16-64" aria-hidden="true" tabindex="-1"></a>ha <span class="op">=</span> home_advantage_table(covid)</span>
+<span id="cb16-65"><a href="#cb16-65" aria-hidden="true" tabindex="-1"></a>speed <span class="op">=</span> adjustment_speed(covid)</span>
+<span id="cb16-66"><a href="#cb16-66" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-67"><a href="#cb16-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-68"><a href="#cb16-68" aria-hidden="true" tabindex="-1"></a>::: {.callout-note appearance="simple"}</span>
+<span id="cb16-69"><a href="#cb16-69" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key findings</span></span>
+<span id="cb16-70"><a href="#cb16-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-71"><a href="#cb16-71" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**The favourite-longshot bias is mostly a margin artefact.** With naive (proportional) margin removal, Pinnacle's closing odds look biased (β = <span class="in">`{python} f"{fits['proportional'].beta:.3f}"`</span>, p &lt; 0.001). Once the margin is removed with Shin's or the power method, the bias is no longer significant (p = <span class="in">`{python} f"{fits['shin'].wald_pvalue:.2f}"`</span> and <span class="in">`{python} f"{fits['power'].wald_pvalue:.2f}"`</span>). For bettors the bias is still real: backing heavy favourites loses <span class="in">`{python} pct(-tab_prop['roi'].iloc[0])`</span> per bet, while backing 16+ longshots loses <span class="in">`{python} pct(-tab_prop['roi'].iloc[-1], 0)`</span>.</span>
+<span id="cb16-72"><a href="#cb16-72" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**The soft bookmaker isn't a worse forecaster, just a more expensive one.** Given Pinnacle's probabilities, Bet365's add no information (encompassing coefficient p = <span class="in">`{python} f"{enc.loc['b365', 'p_value']:.2f}"`</span>). The difference is price: a median margin of about <span class="in">`{python} pct(margins['b365'].median())`</span> vs <span class="in">`{python} pct(margins['pin'].median())`</span>.</span>
+<span id="cb16-73"><a href="#cb16-73" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**No simple strategy reliably beats the market.** At a single bookmaker nothing beats the margin. An "in-sample significant" odds-range rule fails walk-forward validation. Value bets at the best market price beat Pinnacle's closing line every season (mean CLV <span class="in">`{python} pct(res_value.mean_clv, sign=True)`</span>), yet realised out-of-sample profit was <span class="in">`{python} pct(res_value.roi, sign=True)`</span>: too noisy to confirm, and not attainable in practice.</span>
+<span id="cb16-74"><a href="#cb16-74" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Empty stadiums cut home advantage, and the odds mostly kept up.** Without fans, the home win rate fell from <span class="in">`{python} pct(ha.loc['normal', 'home_win'])`</span> to <span class="in">`{python} pct(ha.loc['empty', 'home_win'])`</span>. Bookmakers priced most of that drop in immediately, though home teams still won <span class="in">`{python} f"{-100 * ha.loc['empty', 'excess']:.1f}"`</span> percentage points less often than implied (borderline significant).</span>
+<span id="cb16-75"><a href="#cb16-75" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-76"><a href="#cb16-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-77"><a href="#cb16-77" aria-hidden="true" tabindex="-1"></a><span class="fu"># Data</span></span>
+<span id="cb16-78"><a href="#cb16-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-79"><a href="#cb16-79" aria-hidden="true" tabindex="-1"></a>Match results and pre-match 1X2 odds come from <span class="co">[</span><span class="ot">football-data.co.uk</span><span class="co">](https://www.football-data.co.uk/)</span>. The sample covers the top-5 European leagues and Poland's Ekstraklasa over 14 complete seasons, **2012/13–2025/26**. It starts in 2012/13 because that is the first season with Pinnacle closing odds.</span>
+<span id="cb16-80"><a href="#cb16-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-83"><a href="#cb16-83" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-84"><a href="#cb16-84" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-data</span></span>
+<span id="cb16-85"><a href="#cb16-85" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Matches and odds coverage by league."</span></span>
+<span id="cb16-86"><a href="#cb16-86" aria-hidden="true" tabindex="-1"></a>coverage <span class="op">=</span> matches.groupby(<span class="st">"league"</span>).agg(</span>
+<span id="cb16-87"><a href="#cb16-87" aria-hidden="true" tabindex="-1"></a>    matches<span class="op">=</span>(<span class="st">"result"</span>, <span class="st">"size"</span>),</span>
+<span id="cb16-88"><a href="#cb16-88" aria-hidden="true" tabindex="-1"></a>    seasons<span class="op">=</span>(<span class="st">"season"</span>, <span class="st">"nunique"</span>),</span>
+<span id="cb16-89"><a href="#cb16-89" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>{</span>
+<span id="cb16-90"><a href="#cb16-90" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle (pre-match)"</span>: (<span class="st">"pin_h"</span>, <span class="kw">lambda</span> s: s.notna().mean()),</span>
+<span id="cb16-91"><a href="#cb16-91" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle (closing)"</span>: (<span class="st">"pin_close_h"</span>, <span class="kw">lambda</span> s: s.notna().mean()),</span>
+<span id="cb16-92"><a href="#cb16-92" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Bet365 (pre-match)"</span>: (<span class="st">"b365_h"</span>, <span class="kw">lambda</span> s: s.notna().mean()),</span>
+<span id="cb16-93"><a href="#cb16-93" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Best market price"</span>: (<span class="st">"max_h"</span>, <span class="kw">lambda</span> s: s.notna().mean()),</span>
+<span id="cb16-94"><a href="#cb16-94" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb16-95"><a href="#cb16-95" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-96"><a href="#cb16-96" aria-hidden="true" tabindex="-1"></a>coverage.style.<span class="bu">format</span>({<span class="st">"matches"</span>: <span class="st">"</span><span class="sc">{:,}</span><span class="st">"</span>, <span class="op">**</span>{c: <span class="st">"</span><span class="sc">{:.0%}</span><span class="st">"</span> <span class="cf">for</span> c <span class="kw">in</span> coverage.columns[<span class="dv">2</span>:]}})</span>
+<span id="cb16-97"><a href="#cb16-97" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-98"><a href="#cb16-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-99"><a href="#cb16-99" aria-hidden="true" tabindex="-1"></a>The download script reconciles two CSV formats and a 2019/20 column rename. A bookmaker's line is invalidated if any price is ≤ 1. Ekstraklasa files only contain closing odds, so it is used in the calibration (Q1) and COVID (Q4) analyses but not in Q2–Q3.</span>
+<span id="cb16-100"><a href="#cb16-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-101"><a href="#cb16-101" aria-hidden="true" tabindex="-1"></a>The bookmakers play different roles in the analysis:</span>
+<span id="cb16-102"><a href="#cb16-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-103"><a href="#cb16-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pinnacle** is the *sharp* benchmark: a low-margin bookmaker known for accepting large bets from professionals.</span>
+<span id="cb16-104"><a href="#cb16-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Bet365** is a typical *soft* retail bookmaker.</span>
+<span id="cb16-105"><a href="#cb16-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Best market price** (<span class="in">`max`</span>) is the highest price available across the bookmakers that football-data.co.uk tracks.</span>
+<span id="cb16-106"><a href="#cb16-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-107"><a href="#cb16-107" aria-hidden="true" tabindex="-1"></a><span class="fu"># From odds to probabilities</span></span>
+<span id="cb16-108"><a href="#cb16-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-109"><a href="#cb16-109" aria-hidden="true" tabindex="-1"></a>Decimal odds $o_i$ imply raw probabilities $\pi_i = 1/o_i$. These sum to more than one, and the excess (the *overround*) is the bookmaker's margin. *How* that margin is removed matters:</span>
+<span id="cb16-110"><a href="#cb16-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-111"><a href="#cb16-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Method <span class="pp">|</span> Fair probability <span class="pp">|</span> Assumption <span class="pp">|</span></span>
+<span id="cb16-112"><a href="#cb16-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb16-113"><a href="#cb16-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Proportional <span class="pp">|</span> $p_i = \pi_i / \sum_j \pi_j$ <span class="pp">|</span> margin spread in proportion to probability <span class="pp">|</span></span>
+<span id="cb16-114"><a href="#cb16-114" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Power <span class="pp">|</span> $p_i = \pi_i^{k}$, with $k$ such that $\sum p_i = 1$ <span class="pp">|</span> relatively more margin on longshots <span class="pp">|</span></span>
+<span id="cb16-115"><a href="#cb16-115" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Shin (1993) <span class="pp">|</span> $p_i = \dfrac{\sqrt{z^2 + 4(1-z)\,\pi_i^2/\Pi} - z}{2(1-z)}$, with $z$ such that $\sum p_i = 1$ <span class="pp">|</span> the margin protects against a share $z$ of insider money <span class="pp">|</span></span>
+<span id="cb16-116"><a href="#cb16-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-117"><a href="#cb16-117" aria-hidden="true" tabindex="-1"></a>Both Shin and power load relatively more of the margin onto longshots. If the bookmaker really prices that way, the proportional method will *overstate* longshot probabilities and create an apparent bias where there is none.</span>
+<span id="cb16-118"><a href="#cb16-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-119"><a href="#cb16-119" aria-hidden="true" tabindex="-1"></a><span class="fu"># Q1: Is there a favourite-longshot bias?</span></span>
+<span id="cb16-120"><a href="#cb16-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-121"><a href="#cb16-121" aria-hidden="true" tabindex="-1"></a>Each match contributes three (match, outcome) observations, exactly one of which wins. Calibration is tested with a logistic regression of the outcome on the log-odds of the fair probability:</span>
+<span id="cb16-122"><a href="#cb16-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-123"><a href="#cb16-123" aria-hidden="true" tabindex="-1"></a>$$\operatorname{logit} P(\text{win}) = \alpha + \beta \cdot \operatorname{logit}(p)$$</span>
+<span id="cb16-124"><a href="#cb16-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-125"><a href="#cb16-125" aria-hidden="true" tabindex="-1"></a>A calibrated market has $\alpha = 0,\ \beta = 1$. A value of $\beta &gt; 1$ means true probabilities are *more extreme* than the odds say: favourites win more and longshots less than implied. That is the favourite-longshot bias. Standard errors are clustered by match because the three outcomes of a match are not independent.</span>
+<span id="cb16-126"><a href="#cb16-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-129"><a href="#cb16-129" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-130"><a href="#cb16-130" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-calibration</span></span>
+<span id="cb16-131"><a href="#cb16-131" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Calibration regression, Pinnacle closing odds, all six leagues."</span></span>
+<span id="cb16-132"><a href="#cb16-132" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({</span>
+<span id="cb16-133"><a href="#cb16-133" aria-hidden="true" tabindex="-1"></a>    method: {</span>
+<span id="cb16-134"><a href="#cb16-134" aria-hidden="true" tabindex="-1"></a>        <span class="st">"α"</span>: <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>alpha<span class="sc">:+.3f}</span><span class="ss">"</span>,</span>
+<span id="cb16-135"><a href="#cb16-135" aria-hidden="true" tabindex="-1"></a>        <span class="st">"β"</span>: <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>beta<span class="sc">:.3f}</span><span class="ss">"</span>,</span>
+<span id="cb16-136"><a href="#cb16-136" aria-hidden="true" tabindex="-1"></a>        <span class="st">"β 95% CI"</span>: <span class="ss">f"[</span><span class="sc">{</span>f<span class="sc">.</span>beta_ci[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">, </span><span class="sc">{</span>f<span class="sc">.</span>beta_ci[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">]"</span>,</span>
+<span id="cb16-137"><a href="#cb16-137" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Wald p (α=0, β=1)"</span>: <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>wald_pvalue<span class="sc">:.4f}</span><span class="ss">"</span>,</span>
+<span id="cb16-138"><a href="#cb16-138" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Observations"</span>: <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>n_obs<span class="sc">:,}</span><span class="ss">"</span>,</span>
+<span id="cb16-139"><a href="#cb16-139" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb16-140"><a href="#cb16-140" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> method, f <span class="kw">in</span> {m.title(): f <span class="cf">for</span> m, f <span class="kw">in</span> fits.items()}.items()</span>
+<span id="cb16-141"><a href="#cb16-141" aria-hidden="true" tabindex="-1"></a>}).T</span>
+<span id="cb16-142"><a href="#cb16-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-143"><a href="#cb16-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-146"><a href="#cb16-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-147"><a href="#cb16-147" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-excess</span></span>
+<span id="cb16-148"><a href="#cb16-148" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Actual minus implied win rate by odds bucket. The proportional method shows a favourite-longshot pattern; Shin removes most of it."</span></span>
+<span id="cb16-149"><a href="#cb16-149" aria-hidden="true" tabindex="-1"></a>plots.excess_win_rate({<span class="st">"Proportional"</span>: tab_prop, <span class="st">"Shin"</span>: tab_shin})<span class="op">;</span></span>
+<span id="cb16-150"><a href="#cb16-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-151"><a href="#cb16-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-152"><a href="#cb16-152" aria-hidden="true" tabindex="-1"></a>For a bettor, what matters is the return at the quoted odds, and that does not depend on how we remove the margin:</span>
+<span id="cb16-153"><a href="#cb16-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-156"><a href="#cb16-156" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-157"><a href="#cb16-157" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-roi</span></span>
+<span id="cb16-158"><a href="#cb16-158" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Average return of a 1-unit bet at Pinnacle closing odds, by odds bucket."</span></span>
+<span id="cb16-159"><a href="#cb16-159" aria-hidden="true" tabindex="-1"></a>plots.roi_by_odds(tab_prop)<span class="op">;</span></span>
+<span id="cb16-160"><a href="#cb16-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-161"><a href="#cb16-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-162"><a href="#cb16-162" aria-hidden="true" tabindex="-1"></a>Results differ by league. Serie A keeps a significant bias even after Shin, while the Bundesliga and Ekstraklasa lean the other way:</span>
+<span id="cb16-163"><a href="#cb16-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-166"><a href="#cb16-166" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-167"><a href="#cb16-167" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-calibration-league</span></span>
+<span id="cb16-168"><a href="#cb16-168" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "β by league (Pinnacle closing odds). Bold: H₀ α=0, β=1 rejected at 5%."</span></span>
+<span id="cb16-169"><a href="#cb16-169" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> {}</span>
+<span id="cb16-170"><a href="#cb16-170" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> league, g <span class="kw">in</span> matches.groupby(<span class="st">"league"</span>):</span>
+<span id="cb16-171"><a href="#cb16-171" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> {}</span>
+<span id="cb16-172"><a href="#cb16-172" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> method <span class="kw">in</span> (<span class="st">"proportional"</span>, <span class="st">"shin"</span>):</span>
+<span id="cb16-173"><a href="#cb16-173" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> calibration_regression(to_long(g, <span class="st">"pin_close"</span>, method))</span>
+<span id="cb16-174"><a href="#cb16-174" aria-hidden="true" tabindex="-1"></a>        cell <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>f<span class="sc">.</span>beta<span class="sc">:.3f}</span><span class="ss"> [</span><span class="sc">{</span>f<span class="sc">.</span>beta_ci[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>f<span class="sc">.</span>beta_ci[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">]"</span></span>
+<span id="cb16-175"><a href="#cb16-175" aria-hidden="true" tabindex="-1"></a>        row[method.title()] <span class="op">=</span> <span class="ss">f"**</span><span class="sc">{</span>cell<span class="sc">}</span><span class="ss">**"</span> <span class="cf">if</span> f.wald_pvalue <span class="op">&lt;</span> <span class="fl">0.05</span> <span class="cf">else</span> cell</span>
+<span id="cb16-176"><a href="#cb16-176" aria-hidden="true" tabindex="-1"></a>    rows[league] <span class="op">=</span> row</span>
+<span id="cb16-177"><a href="#cb16-177" aria-hidden="true" tabindex="-1"></a>Markdown(pd.DataFrame(rows).T.to_markdown())</span>
+<span id="cb16-178"><a href="#cb16-178" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-179"><a href="#cb16-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-180"><a href="#cb16-180" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb16-181"><a href="#cb16-181" aria-hidden="true" tabindex="-1"></a><span class="fu">## Takeaway</span></span>
+<span id="cb16-182"><a href="#cb16-182" aria-hidden="true" tabindex="-1"></a>Pinnacle's closing prices are close to calibrated once the margin is modelled correctly. The longshot penalty bettors pay is mostly *margin*, loaded onto longshots, rather than mispricing. A study that uses only proportional normalisation would wrongly conclude that the market is biased.</span>
+<span id="cb16-183"><a href="#cb16-183" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-184"><a href="#cb16-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-185"><a href="#cb16-185" aria-hidden="true" tabindex="-1"></a><span class="fu"># Q2: Sharp vs soft bookmaker</span></span>
+<span id="cb16-186"><a href="#cb16-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-187"><a href="#cb16-187" aria-hidden="true" tabindex="-1"></a>All comparisons use a **common sample**, meaning matches where both bookmakers offer a complete line. Otherwise score differences could come from different matches rather than different forecasters.</span>
+<span id="cb16-188"><a href="#cb16-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-191"><a href="#cb16-191" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-192"><a href="#cb16-192" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-margins</span></span>
+<span id="cb16-193"><a href="#cb16-193" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Median margin per season, top-5 leagues."</span></span>
+<span id="cb16-194"><a href="#cb16-194" aria-hidden="true" tabindex="-1"></a>plots.margin_over_time(margins, {<span class="st">"b365"</span>: <span class="st">"Bet365"</span>, <span class="st">"pin"</span>: <span class="st">"Pinnacle"</span>})<span class="op">;</span></span>
+<span id="cb16-195"><a href="#cb16-195" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-196"><a href="#cb16-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-197"><a href="#cb16-197" aria-hidden="true" tabindex="-1"></a>Forecast accuracy is compared with a Diebold–Mariano-style paired test on per-match log loss:</span>
+<span id="cb16-198"><a href="#cb16-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-201"><a href="#cb16-201" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-202"><a href="#cb16-202" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-logloss</span></span>
+<span id="cb16-203"><a href="#cb16-203" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Paired log-loss tests (Shin probabilities, top-5 leagues). Negative difference = first bookmaker better."</span></span>
+<span id="cb16-204"><a href="#cb16-204" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({</span>
+<span id="cb16-205"><a href="#cb16-205" aria-hidden="true" tabindex="-1"></a>    label: {</span>
+<span id="cb16-206"><a href="#cb16-206" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Matches"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>n<span class="sc">:,}</span><span class="ss">"</span>,</span>
+<span id="cb16-207"><a href="#cb16-207" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Log loss A"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>loss_a<span class="sc">:.4f}</span><span class="ss">"</span>,</span>
+<span id="cb16-208"><a href="#cb16-208" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Log loss B"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>loss_b<span class="sc">:.4f}</span><span class="ss">"</span>,</span>
+<span id="cb16-209"><a href="#cb16-209" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Difference (A − B)"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>mean_diff<span class="sc">:+.5f}</span><span class="ss">"</span>,</span>
+<span id="cb16-210"><a href="#cb16-210" aria-hidden="true" tabindex="-1"></a>        <span class="st">"p-value"</span>: <span class="ss">f"</span><span class="sc">{</span>t<span class="sc">.</span>p_value<span class="sc">:.4f}</span><span class="ss">"</span>,</span>
+<span id="cb16-211"><a href="#cb16-211" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb16-212"><a href="#cb16-212" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> label, t <span class="kw">in</span> {</span>
+<span id="cb16-213"><a href="#cb16-213" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle vs Bet365 (pre-match)"</span>: t_open,</span>
+<span id="cb16-214"><a href="#cb16-214" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle vs Bet365 (closing, 2019/20+)"</span>: t_close,</span>
+<span id="cb16-215"><a href="#cb16-215" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Pinnacle closing vs pre-match"</span>: t_time,</span>
+<span id="cb16-216"><a href="#cb16-216" aria-hidden="true" tabindex="-1"></a>    }.items()</span>
+<span id="cb16-217"><a href="#cb16-217" aria-hidden="true" tabindex="-1"></a>}).T</span>
+<span id="cb16-218"><a href="#cb16-218" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-219"><a href="#cb16-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-220"><a href="#cb16-220" aria-hidden="true" tabindex="-1"></a>A forecast-encompassing regression asks whether Bet365 contains *any* information that Pinnacle lacks:</span>
+<span id="cb16-221"><a href="#cb16-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-222"><a href="#cb16-222" aria-hidden="true" tabindex="-1"></a>$$\operatorname{logit} P(\text{win}) = c + a \cdot \operatorname{logit}(p_\text{Pinnacle}) + b \cdot \operatorname{logit}(p_\text{Bet365})$$</span>
+<span id="cb16-223"><a href="#cb16-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-226"><a href="#cb16-226" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-227"><a href="#cb16-227" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-encompassing</span></span>
+<span id="cb16-228"><a href="#cb16-228" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Forecast-encompassing regression (pre-match odds, match-clustered SEs)."</span></span>
+<span id="cb16-229"><a href="#cb16-229" aria-hidden="true" tabindex="-1"></a>enc.rename(index<span class="op">=</span>{<span class="st">"const"</span>: <span class="st">"constant"</span>, <span class="st">"pin"</span>: <span class="st">"Pinnacle"</span>, <span class="st">"b365"</span>: <span class="st">"Bet365"</span>}).<span class="bu">round</span>(<span class="dv">4</span>)</span>
+<span id="cb16-230"><a href="#cb16-230" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-231"><a href="#cb16-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-232"><a href="#cb16-232" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb16-233"><a href="#cb16-233" aria-hidden="true" tabindex="-1"></a><span class="fu">## Takeaway</span></span>
+<span id="cb16-234"><a href="#cb16-234" aria-hidden="true" tabindex="-1"></a>Pinnacle is statistically better than Bet365, but only by a tiny margin. Bet365 adds nothing once Pinnacle is known, and the two are similarly calibrated. **Timing matters more than the bookmaker**: Pinnacle's closing line improves on its own earlier price by about <span class="in">`{python} f"{t_time.mean_diff / t_open.mean_diff:.0f}"`</span>× the Pinnacle–Bet365 gap. The practical difference between sharp and soft is the price, about <span class="in">`{python} f"{100 * (margins['b365'] - margins['pin']).median():.1f}"`</span> percentage points of margin.</span>
+<span id="cb16-235"><a href="#cb16-235" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-236"><a href="#cb16-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-237"><a href="#cb16-237" aria-hidden="true" tabindex="-1"></a><span class="fu"># Q3: Can a simple strategy beat the market?</span></span>
+<span id="cb16-238"><a href="#cb16-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-239"><a href="#cb16-239" aria-hidden="true" tabindex="-1"></a>Every strategy places flat 1-unit bets. Each strategy parameter is chosen **walk-forward**: for every season from 2015/16, the parameter that performed best on *all earlier* seasons is used to bet the next season. Only those out-of-sample bets are reported. ROI confidence intervals come from a bootstrap that resamples whole match days.</span>
+<span id="cb16-240"><a href="#cb16-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-241"><a href="#cb16-241" aria-hidden="true" tabindex="-1"></a>The strategies:</span>
+<span id="cb16-242"><a href="#cb16-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-243"><a href="#cb16-243" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Favourites:** bet on the sharp favourite in every match.</span>
+<span id="cb16-244"><a href="#cb16-244" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Odds range:** bet on every outcome priced in a range $[l, h)$, chosen from 21 combinations. This exploits a favourite-longshot bias if one exists.</span>
+<span id="cb16-245"><a href="#cb16-245" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Value bets:** bet when the available price beats Pinnacle's fair price, $p_\text{Pinnacle} \cdot o - 1 &gt; \text{threshold}$.</span>
+<span id="cb16-246"><a href="#cb16-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-247"><a href="#cb16-247" aria-hidden="true" tabindex="-1"></a>**Closing line value (CLV)** compares the price taken with Pinnacle's fair *closing* price. It estimates the edge with far less noise than realised profit.</span>
+<span id="cb16-248"><a href="#cb16-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-251"><a href="#cb16-251" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-252"><a href="#cb16-252" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-strategies</span></span>
+<span id="cb16-253"><a href="#cb16-253" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Strategy results (top-5 leagues). IS = in-sample best of the grid, WF = walk-forward out-of-sample."</span></span>
+<span id="cb16-254"><a href="#cb16-254" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> row(selected):</span>
+<span id="cb16-255"><a href="#cb16-255" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> evaluate(selected)</span>
+<span id="cb16-256"><a href="#cb16-256" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb16-257"><a href="#cb16-257" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Bets"</span>: <span class="ss">f"</span><span class="sc">{</span>r<span class="sc">.</span>n_bets<span class="sc">:,}</span><span class="ss">"</span>,</span>
+<span id="cb16-258"><a href="#cb16-258" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ROI"</span>: pct(r.roi, sign<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb16-259"><a href="#cb16-259" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ROI 95% CI"</span>: <span class="ss">f"[</span><span class="sc">{</span>pct(r.roi_low, sign<span class="op">=</span><span class="va">True</span>)<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>pct(r.roi_high, sign<span class="op">=</span><span class="va">True</span>)<span class="sc">}</span><span class="ss">]"</span>,</span>
+<span id="cb16-260"><a href="#cb16-260" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Mean CLV"</span>: pct(r.mean_clv, sign<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb16-261"><a href="#cb16-261" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb16-262"><a href="#cb16-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-263"><a href="#cb16-263" aria-hidden="true" tabindex="-1"></a>p_b365, _ <span class="op">=</span> in_sample_best(bets_b365, odds_range, ODDS_RANGE_GRID)</span>
+<span id="cb16-264"><a href="#cb16-264" aria-hidden="true" tabindex="-1"></a>p_max, _ <span class="op">=</span> in_sample_best(bets_max, odds_range, ODDS_RANGE_GRID)</span>
+<span id="cb16-265"><a href="#cb16-265" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({</span>
+<span id="cb16-266"><a href="#cb16-266" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Favourites @ Bet365"</span>: row(bets_b365[back_favourites(bets_b365)]),</span>
+<span id="cb16-267"><a href="#cb16-267" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Odds range @ Bet365, IS best </span><span class="sc">{</span>p_b365<span class="sc">}</span><span class="ss">"</span>: row(bets_b365[odds_range(bets_b365, p_b365)]),</span>
+<span id="cb16-268"><a href="#cb16-268" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Odds range @ best price, IS best </span><span class="sc">{</span>p_max<span class="sc">}</span><span class="ss">"</span>: row(bets_max[odds_range(bets_max, p_max)]),</span>
+<span id="cb16-269"><a href="#cb16-269" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Odds range @ best price, WF"</span>: row(walk_forward(bets_max, odds_range, ODDS_RANGE_GRID)),</span>
+<span id="cb16-270"><a href="#cb16-270" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Value bets @ Bet365, WF"</span>: row(walk_forward(bets_b365, value_bets, VALUE_GRID)),</span>
+<span id="cb16-271"><a href="#cb16-271" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Value bets @ best price, WF"</span>: row(wf_value),</span>
+<span id="cb16-272"><a href="#cb16-272" aria-hidden="true" tabindex="-1"></a>}).T</span>
+<span id="cb16-273"><a href="#cb16-273" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-274"><a href="#cb16-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-277"><a href="#cb16-277" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-278"><a href="#cb16-278" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-clv</span></span>
+<span id="cb16-279"><a href="#cb16-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Cumulative realised profit vs profit expected from closing line value, walk-forward value bets at the best market price."</span></span>
+<span id="cb16-280"><a href="#cb16-280" aria-hidden="true" tabindex="-1"></a>plots.profit_vs_clv(</span>
+<span id="cb16-281"><a href="#cb16-281" aria-hidden="true" tabindex="-1"></a>    wf_value,</span>
+<span id="cb16-282"><a href="#cb16-282" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Value bets at the best market price, walk-forward out-of-sample, </span><span class="sc">{</span><span class="bu">len</span>(wf_value)<span class="sc">:,}</span><span class="ss"> bets."</span>,</span>
+<span id="cb16-283"><a href="#cb16-283" aria-hidden="true" tabindex="-1"></a>)<span class="op">;</span></span>
+<span id="cb16-284"><a href="#cb16-284" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-285"><a href="#cb16-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-288"><a href="#cb16-288" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-289"><a href="#cb16-289" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-clv-season</span></span>
+<span id="cb16-290"><a href="#cb16-290" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Walk-forward value bets at the best price, by season."</span></span>
+<span id="cb16-291"><a href="#cb16-291" aria-hidden="true" tabindex="-1"></a>wf_value.groupby(<span class="st">"season"</span>).agg(</span>
+<span id="cb16-292"><a href="#cb16-292" aria-hidden="true" tabindex="-1"></a>    bets<span class="op">=</span>(<span class="st">"profit"</span>, <span class="st">"size"</span>),</span>
+<span id="cb16-293"><a href="#cb16-293" aria-hidden="true" tabindex="-1"></a>    threshold<span class="op">=</span>(<span class="st">"param"</span>, <span class="st">"first"</span>),</span>
+<span id="cb16-294"><a href="#cb16-294" aria-hidden="true" tabindex="-1"></a>    ROI<span class="op">=</span>(<span class="st">"profit"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb16-295"><a href="#cb16-295" aria-hidden="true" tabindex="-1"></a>    CLV<span class="op">=</span>(<span class="st">"clv"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb16-296"><a href="#cb16-296" aria-hidden="true" tabindex="-1"></a>).style.<span class="bu">format</span>({<span class="st">"ROI"</span>: <span class="st">"</span><span class="sc">{:+.1%}</span><span class="st">"</span>, <span class="st">"CLV"</span>: <span class="st">"</span><span class="sc">{:+.1%}</span><span class="st">"</span>, <span class="st">"threshold"</span>: <span class="st">"</span><span class="sc">{:.0%}</span><span class="st">"</span>})</span>
+<span id="cb16-297"><a href="#cb16-297" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-298"><a href="#cb16-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-299"><a href="#cb16-299" aria-hidden="true" tabindex="-1"></a>How many bets would it take to *prove* an edge? With a per-bet standard deviation of <span class="in">`{python} f"{wf_value['profit'].std():.2f}"`</span>, detecting a 3% edge at two standard errors needs about <span class="in">`{python} f"{(2 * wf_value['profit'].std() / 0.03) ** 2:,.0f}"`</span> bets. That is many times more than the out-of-sample record.</span>
+<span id="cb16-300"><a href="#cb16-300" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-301"><a href="#cb16-301" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb16-302"><a href="#cb16-302" aria-hidden="true" tabindex="-1"></a><span class="fu">## Takeaway</span></span>
+<span id="cb16-303"><a href="#cb16-303" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At a single soft bookmaker nothing beats the margin. Backing favourites at Bet365 loses about as much as its margin.</span>
+<span id="cb16-304"><a href="#cb16-304" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The best odds range *in-sample* looks significant, but it was chosen as the best of 21 configurations and fails walk-forward. This is overfitting in action.</span>
+<span id="cb16-305"><a href="#cb16-305" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Value betting against Pinnacle at the best market price **beats the closing line in every season**, but realised profit is far too noisy to confirm the edge. Over the full sample, realised ROI tracks CLV for edges of 1–10%. The walk-forward shortfall comes from longshot "edges" above 10% (likely stale or erroneous best prices) and from an edge that has shrunk over time. I did not tune the filters after seeing these results.</span>
+<span id="cb16-306"><a href="#cb16-306" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-307"><a href="#cb16-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-308"><a href="#cb16-308" aria-hidden="true" tabindex="-1"></a><span class="fu"># Q4: Natural experiment, empty stadiums</span></span>
+<span id="cb16-309"><a href="#cb16-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-310"><a href="#cb16-310" aria-hidden="true" tabindex="-1"></a>football-data.co.uk has no attendance data. I compiled behind-closed-doors periods for each league from news and official sources into <span class="co">[</span><span class="ot">`reference/crowd_periods.csv`</span><span class="co">](https://github.com/kvakuz/football-odds-efficiency/blob/main/reference/crowd_periods.csv)</span>, with a source and a confidence level per period. Matches are labelled:</span>
+<span id="cb16-311"><a href="#cb16-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-312"><a href="#cb16-312" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**normal**: before 8 March 2020, or from 2022/23 onwards;</span>
+<span id="cb16-313"><a href="#cb16-313" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**empty**: inside a documented behind-closed-doors period;</span>
+<span id="cb16-314"><a href="#cb16-314" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**restricted**: everything else from March 2020 to the end of 2021/22 (partial crowds, capacity caps, local closures). These matches are **excluded**, so uncertain dates cannot contaminate the comparison.</span>
+<span id="cb16-315"><a href="#cb16-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-318"><a href="#cb16-318" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-319"><a href="#cb16-319" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-home-advantage</span></span>
+<span id="cb16-320"><a href="#cb16-320" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Home advantage and market pricing with and without crowds (Pinnacle closing odds, Shin)."</span></span>
+<span id="cb16-321"><a href="#cb16-321" aria-hidden="true" tabindex="-1"></a>ha_view <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb16-322"><a href="#cb16-322" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Matches"</span>: ha[<span class="st">"n"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:,}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb16-323"><a href="#cb16-323" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Home win"</span>: ha[<span class="st">"home_win"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb16-324"><a href="#cb16-324" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Implied home win"</span>: ha[<span class="st">"implied_home"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb16-325"><a href="#cb16-325" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Actual − implied (95% CI)"</span>: [</span>
+<span id="cb16-326"><a href="#cb16-326" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>pp(e)<span class="sc">}</span><span class="ss"> [</span><span class="sc">{</span>pp(lo)<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>pp(hi)<span class="sc">}</span><span class="ss">]"</span></span>
+<span id="cb16-327"><a href="#cb16-327" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> e, lo, hi <span class="kw">in</span> <span class="bu">zip</span>(ha[<span class="st">"excess"</span>], ha[<span class="st">"excess_low"</span>], ha[<span class="st">"excess_high"</span>])</span>
+<span id="cb16-328"><a href="#cb16-328" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb16-329"><a href="#cb16-329" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Home goal difference"</span>: ha[<span class="st">"goal_diff"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:+.2f}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb16-330"><a href="#cb16-330" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Away-bet ROI"</span>: ha[<span class="st">"away_roi"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:+.1%}</span><span class="st">"</span>.<span class="bu">format</span>).to_numpy(),</span>
+<span id="cb16-331"><a href="#cb16-331" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>ha.index.<span class="bu">str</span>.title().rename(<span class="st">"Crowd"</span>))</span>
+<span id="cb16-332"><a href="#cb16-332" aria-hidden="true" tabindex="-1"></a>ha_view</span>
+<span id="cb16-333"><a href="#cb16-333" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-334"><a href="#cb16-334" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-335"><a href="#cb16-335" aria-hidden="true" tabindex="-1"></a>Did the market adjust immediately, or with a lag? Phases are counted in weeks from each league's first behind-closed-doors match. The split into weeks 0–3, 4–7 and 8+ was fixed before looking at the results.</span>
+<span id="cb16-336"><a href="#cb16-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-339"><a href="#cb16-339" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb16-340"><a href="#cb16-340" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-covid</span></span>
+<span id="cb16-341"><a href="#cb16-341" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Actual vs market-implied home win rate by phase."</span></span>
+<span id="cb16-342"><a href="#cb16-342" aria-hidden="true" tabindex="-1"></a>plots.home_win_by_phase(speed)<span class="op">;</span></span>
+<span id="cb16-343"><a href="#cb16-343" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-344"><a href="#cb16-344" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-345"><a href="#cb16-345" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb16-346"><a href="#cb16-346" aria-hidden="true" tabindex="-1"></a><span class="fu">## Takeaway</span></span>
+<span id="cb16-347"><a href="#cb16-347" aria-hidden="true" tabindex="-1"></a>Without fans, home goal difference fell by more than half and home teams won about <span class="in">`{python} f"{100 * (ha.loc['normal', 'home_win'] - ha.loc['empty', 'home_win']):.0f}"`</span> percentage points less often. Bookmakers priced most of the drop in from the first weeks. A residual under-adjustment of <span class="in">`{python} pp(ha.loc['empty', 'excess'])`</span> (95% CI <span class="in">`{python} pp(ha.loc['empty', 'excess_low'])`</span> to <span class="in">`{python} pp(ha.loc['empty', 'excess_high'])`</span>) made away bets profitable on average, but it is only borderline significant. A finer split of the first two weeks shows a larger, significant lag, but I chose that split *after* seeing the data, so it is exploratory only.</span>
+<span id="cb16-348"><a href="#cb16-348" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-349"><a href="#cb16-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-350"><a href="#cb16-350" aria-hidden="true" tabindex="-1"></a><span class="fu"># Limitations</span></span>
+<span id="cb16-351"><a href="#cb16-351" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-352"><a href="#cb16-352" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Odds snapshots.** football-data.co.uk records each bookmaker's price once, shortly before publication, plus a closing price. Intraday movements and bet limits are not observed.</span>
+<span id="cb16-353"><a href="#cb16-353" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Best market price is not a real bookmaker.** It is the maximum across many bookmakers. About 1% of these lines look erroneous (overround &lt; 0.97) and are dropped; remaining errors probably inflate apparent longshot edges. Soft bookmakers also limit or close winning accounts, so best-price strategies are not scalable.</span>
+<span id="cb16-354"><a href="#cb16-354" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Statistical power.** Betting returns are very noisy. A positive CLV is strong evidence of an edge, but realised profit over a few thousand bets cannot confirm or refute it.</span>
+<span id="cb16-355"><a href="#cb16-355" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Multiple testing.** Several margin methods, leagues, strategies and parameters were examined. Walk-forward validation and pre-specified splits limit, but do not remove, the risk of false discoveries.</span>
+<span id="cb16-356"><a href="#cb16-356" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Crowd periods.** Some boundaries are approximate (lowest confidence: Ekstraklasa in autumn 2020; Premier League January–May 2021). The "restricted" bucket keeps these uncertain matches out of the comparison.</span>
+<span id="cb16-357"><a href="#cb16-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-358"><a href="#cb16-358" aria-hidden="true" tabindex="-1"></a><span class="fu"># Reproducibility</span></span>
+<span id="cb16-359"><a href="#cb16-359" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-360"><a href="#cb16-360" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb16-361"><a href="#cb16-361" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync</span>
+<span id="cb16-362"><a href="#cb16-362" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> odds_efficiency.data      <span class="co"># download &amp; clean (≈ 1 min)</span></span>
+<span id="cb16-363"><a href="#cb16-363" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> odds_efficiency.figures   <span class="co"># README figures</span></span>
+<span id="cb16-364"><a href="#cb16-364" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest                              <span class="co"># tests</span></span>
+<span id="cb16-365"><a href="#cb16-365" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run quarto render report                <span class="co"># this report</span></span>
+<span id="cb16-366"><a href="#cb16-366" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-367"><a href="#cb16-367" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-368"><a href="#cb16-368" aria-hidden="true" tabindex="-1"></a>All analysis code is in <span class="co">[</span><span class="ot">`src/odds_efficiency`</span><span class="co">](https://github.com/kvakuz/football-odds-efficiency/tree/main/src/odds_efficiency)</span>. This report only calls those functions.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
