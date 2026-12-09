@@ -1,2 +1,1 @@
-def hello() -> str:
-    return "Hello from odds-efficiency!"
+"""Are football betting markets efficient? Analysis package."""
