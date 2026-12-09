@@ -139,6 +139,43 @@ def roi_by_odds(table: pd.DataFrame) -> plt.Figure:
     return fig
 
 
+def margin_over_time(margins: pd.DataFrame, labels: dict[str, str]) -> plt.Figure:
+    """Median margin per season, one line per bookmaker.
+
+    ``margins`` is :func:`compare.margin_by_season`; ``labels`` maps its columns
+    to display names (order = colour order).
+    """
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    x = np.arange(len(margins))
+    for (col, label), color in zip(labels.items(), (BLUE, ORANGE), strict=False):
+        y = 100 * margins[col].to_numpy()
+        ax.plot(
+            x, y, color=color, lw=2, marker="o", ms=6, mec="white", mew=1.5, label=label
+        )
+        ax.annotate(
+            label,
+            (x[-1], y[-1]),
+            xytext=(8, 0),
+            textcoords="offset points",
+            color=INK,
+            fontsize=9,
+            va="center",
+        )
+    ax.set_xticks(x[::2], margins.index[::2])
+    ax.set_xlim(-0.5, len(x) + 1.2)  # room for the direct labels
+    ax.set_ylim(0, None)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    ax.set_ylabel("Median margin (overround − 1)", color=INK_2, fontsize=9.5)
+    ax.legend(frameon=False, fontsize=9, loc="lower left", labelcolor=INK)
+    _style(
+        ax,
+        "Bet365's margin stays well above Pinnacle's, though the gap is narrowing",
+        "Pre-match 1X2 odds, top-5 European leagues, median per season.",
+    )
+    fig.tight_layout()
+    return fig
+
+
 def save(fig: plt.Figure, name: str) -> Path:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     path = FIG_DIR / f"{name}.png"
