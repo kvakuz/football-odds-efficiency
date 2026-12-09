@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Data (downloaded by script, not versioned)
+data/
+
+# Secrets
+.env
+
+# Quarto output
+report/_site/
+report/.quarto/
+report/*_files/
+
+# OS / tools
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
