@@ -176,6 +176,35 @@ def margin_over_time(margins: pd.DataFrame, labels: dict[str, str]) -> plt.Figur
     return fig
 
 
+def profit_vs_clv(bets: pd.DataFrame, subtitle: str) -> plt.Figure:
+    """Cumulative realised profit vs profit 'expected' from closing line value."""
+    b = bets.sort_values("date")
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    series = (
+        ("Expected (closing line value)", b["clv"].cumsum(), ORANGE),
+        ("Actual profit", b["profit"].cumsum(), BLUE),
+    )
+    for label, y, color in series:
+        ax.plot(b["date"], y, color=color, lw=2, label=label)
+        ax.annotate(
+            f"{y.iloc[-1]:+.0f} u",
+            (b["date"].iloc[-1], y.iloc[-1]),
+            xytext=(6, 0),
+            textcoords="offset points",
+            color=INK,
+            fontsize=9,
+            va="center",
+        )
+    ax.axhline(0, color=INK_2, lw=1)
+    ax.set_ylabel(
+        "Cumulative profit (units staked: 1 per bet)", color=INK_2, fontsize=9.5
+    )
+    ax.legend(frameon=False, fontsize=9, loc="upper left", labelcolor=INK)
+    _style(ax, "Beating the closing line is not the same as making money", subtitle)
+    fig.tight_layout()
+    return fig
+
+
 def save(fig: plt.Figure, name: str) -> Path:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     path = FIG_DIR / f"{name}.png"
